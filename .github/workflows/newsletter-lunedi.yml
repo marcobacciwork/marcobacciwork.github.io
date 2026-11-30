@@ -1,6 +1,7 @@
 # Invio della newsletter del lunedì e articolo sul blog.
-# La revisione automatica di Claude prepara in Brevo la bozza "Newsletter – <data>";
-# questo workflow la invia e pubblica lo stesso testo sul blog.
+# La revisione automatica di Claude crea in Brevo "Newsletter – <data>" e la
+# programma per le 9:15: invia Brevo, puntuale. Questo workflow pubblica lo stesso
+# testo sul blog. Avviato a mano in modalità "invio" invia anche una bozza ferma.
 # Dettagli: _strumenti/newsletter/invio_lunedi.py e _strumenti/newsletter/LEGGIMI.md
 name: Newsletter del lunedì
 
@@ -8,7 +9,8 @@ on:
   schedule:
     # Ogni 30 minuti, il lunedì, dalle 6:00 alle 10:30 UTC
     # (ora italiana: 7:00-11:30 d'inverno, 8:00-12:30 d'estate).
-    # Lo script invia solo dalle 9:15 ora di Roma e non invia mai due volte.
+    # GitHub esegue questi passaggi spesso con ore di ritardo (o ne salta alcuni):
+    # per questo da qui si pubblica solo l'articolo, l'invio lo fa Brevo.
     - cron: "0,30 6-10 * * 1"
   workflow_dispatch:
     inputs:
@@ -42,6 +44,7 @@ jobs:
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           MODALITA: ${{ github.event.inputs.modalita || 'invio' }}
           DATA_LUNEDI: ${{ github.event.inputs.data_lunedi || '' }}
+          EVENTO: ${{ github.event_name }}
         run: python3 _strumenti/newsletter/invio_lunedi.py
 
       - name: Pubblica l'articolo sul blog

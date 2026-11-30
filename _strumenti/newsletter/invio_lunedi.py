@@ -5,9 +5,12 @@ Lo lancia il workflow .github/workflows/newsletter-lunedi.yml.
 
 Cosa fa, in ordine:
 1. Calcola il nome della campagna della settimana: "Newsletter – 9 novembre 2026".
-2. Se in Brevo c'è già una campagna inviata con quel nome, non invia nulla.
-   Se c'è una BOZZA con quel nome (la prepara la revisione automatica di Claude),
-   la invia subito alla lista già impostata nella bozza.
+2. Dal 30/11/2026 l'invio lo programma Brevo: la revisione automatica di Claude
+   crea la campagna e la programma per le 9:15. I passaggi programmati di GitHub
+   arrivano spesso con ore di ritardo, quindi NON inviano mai: se trovano la
+   campagna inviata scrivono l'articolo, se è programmata ma non ancora partita
+   aspettano. Solo l'avvio a mano (Run workflow → invio) invia una BOZZA rimasta
+   ferma con il nome esatto, alla lista già impostata.
    Le bozze con un altro nome (ad esempio "BLOCCATA – ...") non vengono mai toccate.
 3. Se la newsletter risulta inviata e l'articolo del blog non esiste ancora,
    scrive _posts/AAAA-MM-GG-novita-ai-settimana-G-mese-AAAA.md con lo stesso testo.
@@ -232,10 +235,22 @@ def articolo(campagna, lunedi, ora):
         else testa + "\n" + corpo
 
 
+def avviata(campagna, ora):
+    """True se l'ora programmata in Brevo è già passata (o non si legge)."""
+    quando = (campagna.get("scheduledAt") or "").strip()
+    if not quando:
+        return True
+    try:
+        return dt.datetime.fromisoformat(quando.replace("Z", "+00:00")) <= ora
+    except ValueError:
+        return True
+
+
 # ---------------------------------------------------------------- main
 
 def main():
     prova = os.environ.get("MODALITA", "invio").strip().lower() == "prova"
+    manuale = os.environ.get("EVENTO", "") == "workflow_dispatch"
     ora = dt.datetime.now(ROMA)
     if not os.environ.get("BREVO_API_KEY", "").strip() and not prova and ora.time() < ORA_ALLARME:
         # senza chiave avvisa una sola volta (al passaggio delle 11:30), non ogni mezz'ora
@@ -257,6 +272,11 @@ def main():
     file_post = REPO / "_posts" / f"{lunedi.isoformat()}-novita-ai-settimana-{lunedi.day}-{MESI[lunedi.month - 1]}-{lunedi.year}.md"
     log(f"Campagna attesa: {nome}{' (MODALITÀ PROVA)' if prova else ''}")
 
+    programmata = next((c for c in campagne("queued") if c.get("name") == nome), None)
+    if programmata and not avviata(programmata, ora):
+        log(f"Programmata in Brevo per {programmata.get('scheduledAt')}: "
+            "l'articolo lo scrivo dopo l'invio.")
+        return
     inviata = next((c for c in campagne("sent") + campagne("queued") + campagne("inProcess")
                     if c.get("name") == nome), None)
     if inviata:
@@ -264,6 +284,13 @@ def main():
         cid = inviata["id"]
     else:
         bozza = next((c for c in campagne("draft") if c.get("name") == nome), None)
+        if bozza and not manuale and not prova:
+            # Dal 30/11/2026 l'invio lo programma in Brevo la revisione di Claude (9:15).
+            # I passaggi programmati di GitHub arrivano spesso con ore di ritardo:
+            # non inviano mai, così la newsletter non parte la sera.
+            log(f"Bozza {bozza['id']} non programmata: non la invio da un passaggio "
+                "automatico (arriverebbe in ritardo). Per inviarla: Run workflow → invio.")
+            return
         if not bozza:
             if ora.time() >= ORA_ALLARME and not prova:
                 sys.exit(f"ATTENZIONE: alle {ora:%H:%M} non c'è nessuna bozza '{nome}' in Brevo "
