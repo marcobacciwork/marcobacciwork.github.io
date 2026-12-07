@@ -1,0 +1,6 @@
+{%- comment %} Pulsante Amazon se c'è il link, altrimenti etichetta. Uso: {% include libro-acquisto.html l=libro %} {% endcomment -%}
+{% if include.l.amazon and include.l.amazon != "" %}
+<a class="btn btn-secondario" href="{{ include.l.amazon }}" target="_blank" rel="noopener">Acquisti su Amazon ↗</a>
+{% else %}
+<span class="badge">In preparazione</span>
+{% endif %}

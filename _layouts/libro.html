@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- comment %} Pagina libro + corso collegato. I dati stanno in _data/libri.yml: la pagina indica solo "libro: <id>". {% endcomment -%}
+{% assign l = site.data.libri | where: "id", page.libro | first %}
+<section class="hero lc-hero">
+  <div class="wrap lc-hero-griglia">
+    <div class="lc-hero-testo">
+      <p class="eyebrow">Libro e formazione</p>
+      <h1>{{ l.titolo }}</h1>
+      <p class="lc-sottotitolo">{{ l.sottotitolo }}</p>
+      <p class="lead">{{ l.descrizione }}</p>
+      <div class="lc-azioni">
+        {% include libro-acquisto.html l=l %}
+        {% if l.corso.titolo != "" %}<a class="link-arrow link-giu" href="#corso">Vada al corso</a>{% endif %}
+      </div>
+    </div>
+    <div class="lc-hero-cop">{% include libro-copertina.html l=l %}</div>
+  </div>
+</section>
+
+{% if l.corso.titolo != "" %}
+<section class="section" id="corso">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Il corso collegato</p>
+      <h2>{{ l.corso.titolo }}</h2>
+      <dl class="lc-scheda">
+        <div><dt>Formato</dt><dd>{{ l.corso.formato }}</dd></div>
+        <div><dt>Per chi</dt><dd>{{ l.corso.per_chi }}</dd></div>
+      </dl>
+    </div>
+    <div>
+      <p class="lead misura" style="margin-bottom:1.75rem">{{ l.corso.descrizione }}</p>
+      <ul class="ticks" style="margin-bottom:2rem">
+        {% for p in l.corso.punti %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+      <a class="btn btn-primary btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+      <p class="lc-risposta">Rispondo entro 2 giorni lavorativi con una proposta scritta.</p>
+      {% if l.corso.nota %}<p class="lc-nota">{{ l.corso.nota }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-tight section-warm">
+  <div class="wrap split">
+    <h2 style="margin:0">Chi lo scrive e chi lo tiene</h2>
+    <div>
+      <p class="lead misura" style="margin-bottom:1.25rem">
+        Marco Bacci, Dott. in Ingegneria Gestionale, consulente e formatore sull'intelligenza artificiale
+        per imprese e studi professionali. Roma e tutta Italia.
+      </p>
+      <a class="link-arrow" href="{{ '/chi-sono/' | relative_url }}">Chi sono</a>
+    </div>
+  </div>
+</section>

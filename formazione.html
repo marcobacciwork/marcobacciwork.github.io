@@ -1,0 +1,89 @@
+---
+layout: default
+title: "Formazione"
+nav: formazione
+permalink: /formazione/
+description: "Formazione sull'intelligenza artificiale per imprese e studi professionali: workshop AI Act, formazione su misura per il team, interventi per associazioni e convegni."
+---
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Formazione</p>
+    <h1>Formazione sull'AI per imprese e <em>studi professionali</em></h1>
+    <p class="lead">Incontri pratici, nella Sua sede o online. Per ogni corso trova il libro collegato.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ol class="lc-corsi">
+
+      {% comment %} Corsi collegati a un libro: escono da _data/libri.yml, solo se il corso ha un titolo {% endcomment %}
+      {% for l in site.data.libri %}{% if l.corso.titolo != "" %}
+      <li class="lc-corso" id="{{ l.id }}">
+        <div class="lc-corso-testa">
+          <h2>{{ l.corso.titolo }}</h2>
+          <p class="lc-corso-formato">{{ l.corso.formato }}</p>
+        </div>
+        <div class="lc-corso-corpo">
+          <p class="lead">{{ l.corso.descrizione }}</p>
+          <ul class="ticks">
+            {% for p in l.corso.punti %}<li>{{ p }}</li>{% endfor %}
+          </ul>
+          {% if l.corso.nota %}<p class="lc-nota">{{ l.corso.nota }}</p>{% endif %}
+          <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+
+          <div class="lc-collegato">
+            {% include libro-copertina.html l=l %}
+            <div>
+              <p class="lc-collegato-etichetta">Il libro collegato</p>
+              <p class="lc-collegato-titolo">{{ l.titolo }}. {{ l.sottotitolo }}</p>
+              <p class="lc-collegato-frase">{{ l.frase_corso }}</p>
+              {% if l.pagina != "" %}<a class="link-arrow" href="{{ l.pagina | relative_url }}">Veda il libro</a>{% endif %}
+            </div>
+          </div>
+        </div>
+      </li>
+      {% endif %}{% endfor %}
+
+      <li class="lc-corso" id="su-misura">
+        <div class="lc-corso-testa">
+          <h2>Formazione su misura per il team</h2>
+          <p class="lc-corso-formato">Mezze giornate, in sede oppure online</p>
+        </div>
+        <div class="lc-corso-corpo">
+          <p class="lead">
+            Costruisco la formazione sul Suo lavoro: attività, documenti e casi di tutti i giorni.
+            Quando serve preparo un cliente di prova del Suo settore, così il team si esercita senza toccare dati reali.
+          </p>
+          <ul class="ticks">
+            <li>Gruppi da 5 a 10 persone, anche divisi per reparto</li>
+            <li>Cosa si può caricare, cosa no e cosa controllare prima di fidarsi</li>
+            <li>Materiali da riprendere anche dopo</li>
+          </ul>
+          <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+        </div>
+      </li>
+
+      <li class="lc-corso" id="interventi">
+        <div class="lc-corso-testa">
+          <h2>Interventi per associazioni e convegni</h2>
+          <p class="lc-corso-formato">Mezza giornata o giornata intera</p>
+        </div>
+        <div class="lc-corso-corpo">
+          <p class="lead">
+            Per associazioni di categoria, confederazioni e convegni di settore.
+            Un po' di teoria e tanta pratica: ognuno lavora sul proprio computer, tablet o telefono.
+          </p>
+          <ul class="ticks">
+            <li>Al massimo quattro ore di esercizi</li>
+            <li>Per ogni tema una breve spiegazione e un esercizio su un'azienda di prova del settore</li>
+            <li>L'ultimo: una giornata per albergatori e direttori d'hotel a Verona, novembre 2026</li>
+          </ul>
+          <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>

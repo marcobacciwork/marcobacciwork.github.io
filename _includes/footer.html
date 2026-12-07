@@ -11,15 +11,22 @@
 
     <div class="footer-grid">
       <div>
-        <h4>Cosa faccio</h4>
+        <h4>Sul sito</h4>
         <ul>
+          <li><a href="{{ '/libri/' | relative_url }}">Libri</a></li>
+          <li><a href="{{ '/formazione/' | relative_url }}">Formazione</a></li>
           <li><a href="{{ '/servizi/' | relative_url }}">Servizi</a></li>
-          <li><a href="{{ '/ai-e-continuita/' | relative_url }}">AI e continuità</a></li>
+          <li><a href="{{ '/chi-sono/' | relative_url }}">Chi sono</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Altro</h4>
+        <ul>
           {%- assign strumenti_online = site.data.strumenti | where: "stato", "online" %}
           {% if strumenti_online.size > 0 %}<li><a href="{{ '/strumenti/' | relative_url }}">Strumenti gratuiti</a></li>{% endif %}
-          <li><a href="{{ '/libri/' | relative_url }}">Libri</a></li>
+          <li><a href="{{ '/esempi/' | relative_url }}">Esempi per mestiere</a></li>
           <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
-          <li><a href="{{ '/chi-sono/' | relative_url }}">Chi sono</a></li>
           {% if site.newsletter_attiva %}<li><a href="{{ '/newsletter/' | relative_url }}">Newsletter</a></li>{% endif %}
         </ul>
       </div>
@@ -27,11 +34,10 @@
       <div>
         <h4>Contatti</h4>
         <ul>
-          <li><a href="{{ '/prenota/' | relative_url }}">Prenota una call</a></li>
-          <li><a href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a></li>
+          <li><a href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a></li>
           <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
           <li><a href="tel:{{ site.author.telefono_link }}">{{ site.author.telefono }}</a></li>
-          {% if site.author.whatsapp %}<li><a href="https://wa.me/{{ site.author.whatsapp }}?text={{ site.author.whatsapp_testo }}" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></li>{% endif %}
+          {% if site.author.whatsapp %}<li><a href="https://wa.me/{{ site.author.whatsapp }}?text={{ site.author.whatsapp_testo }}" target="_blank" rel="noopener">WhatsApp</a></li>{% endif %}
         </ul>
       </div>
 

@@ -7,15 +7,12 @@
 
     <div class="header-right">
     <nav class="nav" id="nav" aria-label="Navigazione principale">
-      <a href="{{ '/servizi/' | relative_url }}" {% if page.nav == 'servizi' %}aria-current="page"{% endif %}>Servizi</a>
-      <a href="{{ '/ai-e-continuita/' | relative_url }}" {% if page.nav == 'continuita' %}aria-current="page"{% endif %}>AI e continuità</a>
-      {%- assign strumenti_online = site.data.strumenti | where: "stato", "online" %}
-      {% if strumenti_online.size > 0 %}<a href="{{ '/strumenti/' | relative_url }}" {% if page.nav == 'strumenti' %}aria-current="page"{% endif %}>Strumenti</a>{% endif %}
       <a href="{{ '/libri/' | relative_url }}" {% if page.nav == 'libri' %}aria-current="page"{% endif %}>Libri</a>
-      <a href="{{ '/blog/' | relative_url }}" {% if page.nav == 'blog' %}aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/formazione/' | relative_url }}" {% if page.nav == 'formazione' %}aria-current="page"{% endif %}>Formazione</a>
+      <a href="{{ '/servizi/' | relative_url }}" {% if page.nav == 'servizi' or page.nav == 'continuita' %}aria-current="page"{% endif %}>Servizi</a>
       <a href="{{ '/chi-sono/' | relative_url }}" {% if page.nav == 'chi-sono' %}aria-current="page"{% endif %}>Chi sono</a>
-      <a class="btn btn-secondario nav-scrivimi" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
-      <a class="btn btn-primary" href="{{ '/prenota/' | relative_url }}">Prenota una call</a>
+      <a href="{{ '/prenota/' | relative_url }}" {% if page.nav == 'prenota' %}aria-current="page"{% endif %}>Contatti</a>
+      <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
       <span class="nav-social">
         <a href="{{ site.linkedin_url }}" rel="me noopener" target="_blank">LinkedIn ↗</a>
         <a href="{{ site.instagram_url }}" rel="me noopener" target="_blank">Instagram ↗</a>

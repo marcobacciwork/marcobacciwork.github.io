@@ -3,88 +3,32 @@ layout: default
 title: "Libri"
 nav: libri
 permalink: /libri/
-description: "Libri sull'intelligenza artificiale scritti per professionisti non tecnici: primi passi, uso quotidiano, costruzione di strumenti propri e regole europee."
+description: "Libri brevi sull'intelligenza artificiale per chi non è tecnico. A ogni libro corrisponde un corso di formazione per imprese e studi professionali."
 ---
 
 <section class="hero">
   <div class="wrap hero-inner">
-    <p class="eyebrow" style="color:var(--brass)">Pubblicazioni</p>
-    <h1>Scrivo di AI per chi <em>non è tecnico</em></h1>
-    <p class="lead">
-      Libri brevi, da leggere in un paio di sere e da usare il giorno dopo.
-      Non parlo di modelli, prezzi o versioni: così restano validi
-      anche quando gli strumenti cambiano.
-    </p>
+    <p class="eyebrow">Libri</p>
+    <h1>Libri brevi sull'AI, per chi <em>non è tecnico</em></h1>
+    <p class="lead">Si leggono in poco tempo e si usano il giorno dopo. A ogni libro corrisponde un corso.</p>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap libri">
-
-    <article class="book">
-      <div class="book-spine" aria-hidden="true"></div>
-      <div>
-        <h3>AI Subito</h3>
-        <p>
-          Per chi non ha mai usato l'intelligenza artificiale sul lavoro.
-          Cosa fa bene, dove sbaglia e le prime cose da provare
-          senza fare danni.
-        </p>
-        <span class="badge">In preparazione</span>
-      </div>
-    </article>
-
-    <article class="book">
-      <div class="book-spine" aria-hidden="true"></div>
-      <div>
-        <h3>Usare Claude</h3>
-        <p>
-          L'uso di tutti i giorni: come fare le richieste, come ottenere risposte
-          affidabili e come accorgersi quando non lo sono.
-          Ogni capitolo si chiude con esercizi, errori tipici e una lista di controllo.
-        </p>
-        <span class="badge">In preparazione</span>
-      </div>
-    </article>
-
-    <article class="book">
-      <div class="book-spine" aria-hidden="true"></div>
-      <div>
-        <h3>Costruire con Claude</h3>
-        <p>
-          Il secondo volume, per chi vuole passare dall'uso alla costruzione:
-          strumenti personali, documenti che si compilano da soli, piccoli sistemi
-          su misura. Sempre senza scrivere codice.
-        </p>
-        <span class="badge">In preparazione</span>
-      </div>
-    </article>
-
-    <article class="book">
-      <div class="book-spine" aria-hidden="true"></div>
-      <div>
-        <h3>AI in Regola</h3>
-        <p>
-          Il regolamento europeo sull'intelligenza artificiale, spiegato partendo
-          dal testo ufficiale e senza linguaggio da addetti ai lavori.
-          Cosa cambia in pratica per uno studio professionale e per un'impresa.
-        </p>
-        <span class="badge">In preparazione</span>
-      </div>
-    </article>
-
+  <div class="wrap">
+    {% include libri-griglia.html %}
   </div>
 </section>
 
 <section class="section section-warm chiusura">
   <div class="wrap split">
-    <h2>Preferisci che venga a spiegarlo di persona?</h2>
+    <h2>Lo stesso argomento, spiegato al Suo team</h2>
     <div>
-      <p class="lead">
-      Gli stessi contenuti possono diventare una mezza giornata di formazione
-      per te e il tuo team, sui casi del vostro lavoro.
-    </p>
-      <a class="btn btn-primary" href="{{ '/servizi/#formazione' | relative_url }}">Vedi la formazione</a>
+      <p class="lead">Ogni libro può diventare un incontro di formazione nella Sua sede.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+        <a class="btn btn-secondario" href="{{ '/formazione/' | relative_url }}">Veda la formazione</a>
+      </div>
     </div>
   </div>
 </section>

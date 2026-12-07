@@ -1,211 +1,53 @@
 ---
 layout: default
 nav: home
-description: "Formazione, consulenza e affiancamento sull'intelligenza artificiale per imprese e liberi professionisti, costruiti sul lavoro che fai ogni giorno. Roma e tutta Italia."
+description: "Libri, formazione e consulenza sull'intelligenza artificiale per imprese e studi professionali. Roma e tutta Italia."
 ---
 
 <!-- ============ APERTURA ============ -->
 <section class="hero hero-home">
   <div class="wrap">
-    <h1>Porto l'intelligenza artificiale nel tuo lavoro <em>di&nbsp;tutti i giorni.</em></h1>
-
+    <h1>Libri, formazione e consulenza sull'<em>intelligenza artificiale.</em></h1>
     <p class="lead">
-      Formazione, consulenza e affiancamento per imprese e liberi professionisti:
-      hotel e strutture ricettive, imprese edili e impiantisti, officine, artigiani, studi tecnici e studi professionali.
-      Parto da come lavori oggi e cerco le attività in cui l'AI può aiutarti, come le email ai clienti,
-      i preventivi o i documenti lunghi da leggere. Poi insegno a te e al tuo team a usarla.
-      Niente corsi generici, e quello che imposto resta a te.
+      Per imprese e studi professionali. Parto da come lavora oggi e Le mostro dove l'AI serve davvero.
     </p>
-
-    <div class="hero-azioni">
-      <div class="hero-call">
-        <p class="hero-call-titolo">Parliamone in una call gratuita di 20&nbsp;minuti</p>
-        <p>Mi racconti che lavoro fai e come lo organizzi. Io ti dico dove vedo un uso concreto
-          dell'AI e dove invece non la userei.</p>
-      </div>
-      <div class="hero-pulsanti">
-        <a class="btn btn-primary btn-grande" href="{{ '/prenota/' | relative_url }}">Scegli un orario</a>
-        <a class="btn btn-secondario btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
-      </div>
-      <ul class="hero-call-punti">
-        <li>Gratis</li>
-        <li>Online, su Google Meet</li>
-        <li>Nessun impegno</li>
-      </ul>
-      <a class="link-arrow link-giu hero-lettura" href="#come-lavoro">Prima scopri come lavoro</a>
+    <div class="lc-azioni">
+      <a class="btn btn-primary btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+      <a class="link-arrow link-giu" href="#libri">Veda libri e corsi</a>
     </div>
-
     <p class="hero-meta">
-      <span>Formazione · Affiancamento · Progetti AI</span>
-      <span>Imprese e liberi professionisti</span>
+      <span>Marco Bacci, Dott. in Ingegneria Gestionale</span>
       <span>Roma e tutta Italia</span>
     </p>
   </div>
 </section>
 
-<!-- ============ ESEMPI PER MESTIERE (dati in _data/esempi.yml) ============ -->
-{% if site.data.esempi and site.data.esempi.size > 0 %}
-<section class="section mestieri-sezione" id="esempi">
+<!-- ============ LIBRI E CORSI (dati in _data/libri.yml) ============ -->
+<section class="section" id="libri">
   <div class="wrap">
-    <div class="split mestieri-head">
-      <h2>Esempi per il tuo lavoro</h2>
-      <p class="lead">Cosa vuol dire in pratica, mestiere per mestiere.</p>
+    <div class="section-head">
+      <p class="eyebrow">Libri e corsi</p>
+      <h2>A ogni libro il suo corso</h2>
     </div>
-
-    <ul class="mestieri" role="list">
-      {% for m in site.data.esempi %}
-      <li>
-        <a class="mestiere" href="{{ '/esempi/' | relative_url }}#{{ m.id }}">
-          <span class="mestiere-nome">
-            <span class="mestiere-titolo">{{ m.nome }}</span>
-            <span class="mestiere-chi">{{ m.chi }}</span>
-          </span>
-          <span class="mestiere-esempio">{{ m.esempi.first }}</span>
-          <span class="mestiere-freccia" aria-hidden="true">→</span>
-        </a>
-      </li>
-      {% endfor %}
-    </ul>
-
-    <p class="mestieri-tutti"><a class="link-arrow" href="{{ '/esempi/' | relative_url }}">Vedi gli esempi</a></p>
+    {% include libri-griglia.html %}
   </div>
 </section>
-{% endif %}
 
-<!-- ============ NUMERI: PERCHÉ PARLARNE ADESSO (dati in _data/numeri.yml) ============ -->
-{% if site.data.numeri and site.data.numeri.size > 0 %}
-<section class="section section-dark numeri-sezione" id="numeri">
-  <div class="wrap">
-    <div class="split numeri-head">
-      <h2>In Italia l'AI in azienda è appena all'inizio</h2>
-      <p class="lead">
-        Se non la usi ancora, non sei in ritardo: sei come la maggior parte delle imprese.
-        Però le cose si muovono in fretta, e i numeri dicono anche un'altra cosa:
-        usarla non basta, bisogna capire dove serve.
-      </p>
-    </div>
-
-    <ul class="numeri" role="list">
-      {% for n in site.data.numeri %}
-      <li class="numero">
-        <p class="numero-valore">{{ n.valore }}</p>
-        <div class="numero-testo">
-          <p>{{ n.testo }}</p>
-          <p class="numero-fonte">Fonte:
-            {% for f in n.fonti %}<a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.nome }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}
-          </p>
-        </div>
-      </li>
-      {% endfor %}
-    </ul>
-
-    <div class="split numeri-chiusura">
-      <span aria-hidden="true"></span>
-      <div>
-        <p>
-          Per questo parto dal tuo lavoro: prima capiamo dove l'AI ti fa risparmiare tempo,
-          poi imparate a usarla lì. Raccontami cosa fai e ti dico dove la userei e dove no.
-        </p>
-        <p class="numeri-articolo"><a class="link-arrow" href="{{ '/blog/ai-imprese-italiane-2026/' | relative_url }}">Leggi l'articolo con tutti i dati</a></p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
-          <a class="btn btn-secondario" href="{{ '/prenota/' | relative_url }}">Prenota una call</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-<!-- ============ SERVIZI ============ -->
+<!-- ============ FORMAZIONE E SERVIZI ============ -->
 <section class="section section-warm servizi-sezione">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Servizi</p>
-      <h2>Cosa posso fare per te</h2>
+      <p class="eyebrow">Cosa faccio</p>
+      <h2>Formazione e servizi</h2>
     </div>
 
-    <div class="servizi">
-
-      <a class="servizio" href="{{ '/servizi/#formazione' | relative_url }}">
-        <span class="servizio-n" aria-hidden="true">01</span>
-        <h3>Formazione AI</h3>
-        <p>Incontri pratici per te e il tuo team, sulle attività che fate ogni giorno. Ci si esercita su casi del tuo settore e si impara cosa si può caricare, cosa no e cosa controllare prima di usare un risultato.</p>
-        <span class="link-arrow">Vedi come funziona</span>
-      </a>
-
-      <a class="servizio" href="{{ '/servizi/#affiancamento' | relative_url }}">
-        <span class="servizio-n" aria-hidden="true">02</span>
-        <h3>Affiancamento operativo</h3>
-        <p>Dopo la formazione posso continuare a lavorare con te sui casi che emergono: sistemiamo quello che non funziona e decidiamo insieme cosa conviene affidare all'AI.</p>
-        <span class="link-arrow">Scopri l'affiancamento</span>
-      </a>
-
-      <a class="servizio" href="{{ '/servizi/#progetti' | relative_url }}">
-        <span class="servizio-n" aria-hidden="true">03</span>
-        <h3>Progetti e strumenti su misura</h3>
-        <p>Quando serve qualcosa in più, costruisco strumenti su misura: un assistente che lavora sui tuoi documenti, un'automazione che raccoglie le prenotazioni in un foglio. Accessi, configurazioni e documentazione restano a te.</p>
-        <span class="link-arrow">Vedi cosa posso costruire</span>
-      </a>
-
-      <a class="servizio" href="{{ '/ai-e-continuita/' | relative_url }}">
-        <span class="servizio-n" aria-hidden="true">04</span>
-        <h3>AI e continuità</h3>
-        <p>Ti aiuto a preparare l'attività agli imprevisti: un guasto, una truffa digitale, un servizio che si ferma. Metto in ordine dati e accessi e formo chi lavora con te a riconoscere le truffe, comprese quelle fatte con l'AI.</p>
-        <span class="link-arrow">Vedi come ti preparo</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ STRUMENTI GRATUITI (dati in _data/strumenti.yml) ============ -->
-{%- assign strumenti_online = site.data.strumenti | where: "stato", "online" %}
-{% if strumenti_online.size > 0 %}
-<section class="section section-tight" id="strumenti">
-  <div class="wrap">
-    <div class="section-head home-strumenti-head">
-      <p class="eyebrow">Strumenti gratuiti</p>
-      <h2>Prova da solo, senza registrarti</h2>
-      <p class="lead">Strumenti gratuiti da usare subito, per esempio per calcolare quanto costa l'AI sulle attività del tuo lavoro.</p>
-    </div>
-    {%- assign primo_strumento = strumenti_online.first %}
-    {% include strumento-card.html s=primo_strumento %}
-    <p class="home-strumenti-more"><a class="link-arrow" href="{{ '/strumenti/' | relative_url }}">Tutti gli strumenti gratuiti</a></p>
-  </div>
-</section>
-{% endif %}
-
-<!-- ============ COME LAVORO: IL METODO ============ -->
-<section class="section section-dark metodo" id="come-lavoro">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Come lavoro</p>
-      <h2>Parto dal tuo lavoro, non da un corso già pronto.</h2>
-    </div>
-
-    <ol class="metodo-passi">
-      <li class="metodo-passo">
-        <span class="metodo-n">Fase uno</span>
-        <h3 class="metodo-verbo">Analizzo</h3>
-        <p>Prima di proporti qualcosa guardo come lavori oggi: le attività che si ripetono, i programmi che usi, i documenti che passano di mano e i passaggi che portano via tempo. Da lì capisco dove l'AI può servirti e dove no.</p>
-      </li>
-      <li class="metodo-passo">
-        <span class="metodo-n">Fase due</span>
-        <h3 class="metodo-verbo">Progetto</h3>
-        <p>Con quello che ho visto preparo l'intervento: scelgo casi, materiali ed esercitazioni del tuo settore e ti dico cosa serve, che sia una formazione, un affiancamento o un progetto specifico.</p>
-      </li>
-      <li class="metodo-passo">
-        <span class="metodo-n">Fase tre</span>
-        <h3 class="metodo-verbo">Formo</h3>
-        <p>Lavoro con te o con il tuo team sulle attività di tutti i giorni, spesso su un cliente di prova con dati realistici. Si prova, si corregge e alla fine avete un metodo da usare subito, con regole chiare su dati e limiti degli strumenti.</p>
-      </li>
-      <li class="metodo-passo">
-        <span class="metodo-n">Fase quattro</span>
-        <h3 class="metodo-verbo">Affianco</h3>
-        <p>Se serve, continuo a seguirti sui casi che emergono in azienda. Posso affiancarti per un periodo oppure lavorare a un progetto preciso: un'automazione, uno strumento interno, un'attività nuova da impostare.</p>
-      </li>
-    </ol>
+    <ul class="lc-righe" role="list">
+      <li><a href="{{ '/formazione/' | relative_url }}"><strong>Formazione</strong><span>Workshop AI Act, formazione su misura per il team, interventi a convegni</span></a></li>
+      <li><a href="{{ '/servizi/#consulenza' | relative_url }}"><strong>Consulenza</strong><span>Capire dove usare l'AI nel Suo lavoro e con quali strumenti</span></a></li>
+      <li><a href="{{ '/servizi/#automazioni' | relative_url }}"><strong>Automazioni</strong><span>I passaggi ripetitivi tra un programma e l'altro, fatti in automatico</span></a></li>
+      <li><a href="{{ '/servizi/#agenti' | relative_url }}"><strong>Agenti AI</strong><span>Assistenti che lavorano sui Suoi documenti e programmi</span></a></li>
+      <li><a href="{{ '/servizi/#continuita' | relative_url }}"><strong>AI e continuità</strong><span>Preparare l'attività a guasti, truffe digitali e servizi che si fermano</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -249,16 +91,11 @@ description: "Formazione, consulenza e affiancamento sull'intelligenza artificia
 <!-- ============ CHIUSURA ============ -->
 <section class="section section-warm chiusura">
   <div class="wrap split">
-    <h2>Venti minuti per capire se ha senso</h2>
+    <h2>Mi scriva di cosa ha bisogno</h2>
     <div>
-      <p class="lead">
-        Mi racconti della tua azienda, di come lavora e di cosa ti piacerebbe saper fare con l'AI.
-        Io ti dico se posso esserti utile e da dove partirei. Se non posso, te lo dico lo stesso.
-        La call è gratuita e non ti impegna a niente.
-      </p>
+      <p class="lead">Due righe sul Suo caso. Rispondo entro 2 giorni lavorativi con una proposta scritta.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="{{ '/prenota/' | relative_url }}">Scegli un orario</a>
-        <a class="btn btn-secondario" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
+        <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
       </div>
     </div>
   </div>

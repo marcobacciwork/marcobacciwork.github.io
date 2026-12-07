@@ -1,0 +1,17 @@
+{%- comment %} Un riquadro per libro (dati in _data/libri.yml). Se il libro ha una pagina, tutto il riquadro è un collegamento. {% endcomment -%}
+<ul class="lc-libri" role="list">
+  {% for l in site.data.libri %}
+  <li>
+    {% if l.pagina != "" %}<a class="lc-libro" href="{{ l.pagina | relative_url }}">{% else %}<div class="lc-libro">{% endif %}
+      {% include libro-copertina.html l=l %}
+      <div class="lc-libro-testo">
+        <h3>{{ l.titolo }}</h3>
+        {% if l.sottotitolo != "" %}<p class="lc-libro-sotto">{{ l.sottotitolo }}</p>{% endif %}
+        {% if l.corso.titolo != "" %}<p class="lc-libro-corso">Corso collegato: {{ l.corso.titolo }}</p>{% endif %}
+        {% if l.pagina != "" %}<span class="link-arrow">Libro e corso</span>
+        {% elsif l.amazon == "" %}<span class="badge">In preparazione</span>{% endif %}
+      </div>
+    {% if l.pagina != "" %}</a>{% else %}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

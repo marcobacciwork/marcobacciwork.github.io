@@ -1,0 +1,9 @@
+{%- comment %} Copertina di un libro: immagine se c'è, altrimenti disegnata con il titolo. Uso: {% include libro-copertina.html l=libro %} {% endcomment -%}
+{% if include.l.copertina and include.l.copertina != "" %}
+<img class="cop cop-img" src="{{ '/assets/img/libri/' | append: include.l.copertina | relative_url }}" alt="Copertina del libro {{ include.l.titolo }}" loading="lazy" decoding="async">
+{% else %}
+<div class="cop" aria-hidden="true">
+  <span class="cop-titolo">{{ include.l.titolo }}</span>
+  <span class="cop-autore">Marco Bacci</span>
+</div>
+{% endif %}

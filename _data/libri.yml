@@ -1,0 +1,60 @@
+# Libri e corsi collegati. Fonte: Google Sheet "Libri – stato e link" (lo aggiorna il progetto libri).
+# Per aggiungere un libro: copia una voce e cambia i campi. Non servono modifiche alle pagine.
+#   stato:   "pubblicato" oppure "in preparazione"
+#   amazon:  link Amazon del libro. Finché è vuoto compare "In preparazione" al posto del pulsante.
+#   pagina:  indirizzo della pagina libro + corso (es. /ai-act/). Vuoto = nessuna pagina.
+#   copertina: file in assets/img/libri/ (es. ai-act.jpg). Vuoto = copertina disegnata con il titolo.
+#   corso:   lascia vuoto "titolo" finché il corso non esiste: non compare da nessuna parte.
+
+- id: ai-act
+  titolo: "AI Act in un'ora"
+  sottotitolo: "La guida essenziale per professionisti e piccole imprese"
+  stato: "in preparazione"
+  amazon: ""
+  pagina: "/ai-act/"
+  copertina: ""
+  descrizione: >-
+    Il regolamento europeo sull'intelligenza artificiale, spiegato partendo dal testo ufficiale
+    e senza linguaggio da addetti ai lavori. Cosa cambia in pratica per un'impresa
+    e per uno studio professionale. Si legge in un'ora.
+  frase_corso: "Il workshop segue il libro: chi partecipa lo può usare come traccia, prima e dopo l'incontro."
+  corso:
+    titolo: "Workshop AI Act"
+    formato: "Un incontro di 3 ore, nella Sua sede"
+    per_chi: "Imprese e studi professionali"
+    descrizione: >-
+      Tre ore con Lei e il Suo team per capire cosa prevede il regolamento europeo
+      e cosa cambia per la Sua attività. Si parte dal testo ufficiale e si arriva ai casi del Suo lavoro.
+    punti:
+      - "Cosa dice il regolamento, con parole normali"
+      - "Cosa riguarda la Sua attività e cosa no"
+      - "Domande e casi portati dai partecipanti"
+    nota: "È formazione, non consulenza legale."
+
+- id: ai-subito
+  titolo: "AI Subito"
+  sottotitolo: "Cosa fa oggi l'intelligenza artificiale e come sfruttarla"
+  stato: "in preparazione"
+  amazon: ""
+  pagina: ""
+  copertina: ""
+  descrizione: >-
+    Per chi non ha mai usato l'intelligenza artificiale sul lavoro.
+    Cosa fa bene, dove sbaglia e le prime cose da provare senza fare danni.
+  corso:
+    titolo: ""
+
+- id: usare-claude
+  titolo: "Usare Claude"
+  sottotitolo: ""   # provvisorio nel foglio: da aggiungere quando è confermato
+  stato: "in preparazione"
+  amazon: ""
+  pagina: ""
+  copertina: ""
+  descrizione: >-
+    L'uso di tutti i giorni: come fare le richieste, come ottenere risposte affidabili
+    e come accorgersi quando non lo sono. Guida non ufficiale.
+  corso:
+    titolo: ""
+
+# Il quarto libro è in revisione (titolo non confermato): si aggiunge qui quando è deciso.

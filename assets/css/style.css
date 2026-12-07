@@ -2876,3 +2876,162 @@ a.cliente-logo:hover { border-color: var(--accent); }
   .brand-nome { display: none; }
   .nav { gap: 0.5rem; }
 }
+
+/* --------------------------------------------------------------------------
+   36. Libri e corsi: copertine, riquadri dei libri, pagina libro + corso,
+   elenco della formazione, righe dei servizi in home (dati in _data/libri.yml)
+   -------------------------------------------------------------------------- */
+
+/* Testata con un solo pulsante */
+@media (min-width: 961px) { .nav > .btn-primary { margin-left: 0.75rem; } }
+
+/* Copertina: immagine se c'è, altrimenti disegnata con il titolo */
+.cop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  padding: 12% 11% 10%;
+  background: linear-gradient(160deg, var(--deep-2), var(--deep) 60%);
+  border-radius: 3px 8px 8px 3px;
+  border-left: 5px solid var(--accent);
+  box-shadow: var(--shadow-lift);
+  color: var(--on-deep);
+}
+
+.cop-titolo { font-family: var(--display); font-weight: 700; font-size: 1.75rem; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
+.cop-autore { font-size: 0.8rem; color: var(--on-deep-2); }
+.lc-libro .cop-titolo { font-size: 0.7rem; }
+.lc-libro .cop-autore, .lc-collegato .cop-autore { font-size: 0.4rem; }
+.lc-collegato .cop-titolo { font-size: 0.55rem; }
+.lc-hero-cop .cop-titolo { font-size: 1.2rem; }
+@media (min-width: 820px) {
+  .lc-libro .cop-titolo { font-size: 1.15rem; }
+  .lc-libro .cop-autore { font-size: 0.6rem; }
+  .lc-hero-cop .cop-titolo { font-size: 1.9rem; }
+}
+img.cop { padding: 0; border-left: 0; object-fit: cover; height: auto; }
+
+.lc-azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+
+/* Riquadri dei libri */
+.lc-libri {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lc-libro {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+a.lc-libro:hover { border-color: var(--accent); box-shadow: var(--shadow-soft); }
+.lc-libro h3 { margin: 0 0 0.3rem; }
+.lc-libro-sotto { margin: 0 0 0.6rem; font-size: 0.97rem; line-height: 1.5; color: var(--text-2); }
+.lc-libro-corso { margin: 0 0 0.7rem; font-size: var(--t-meta); font-weight: 500; color: var(--accent-deep); }
+.lc-libro .cop { box-shadow: var(--shadow-soft); }
+
+@media (min-width: 820px) {
+  .lc-libri { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .lc-libro { grid-template-columns: minmax(0, 1fr); padding: 1.5rem; }
+  .lc-libro .cop { max-width: 9.5rem; }
+}
+
+/* Pagina libro + corso */
+.lc-hero { padding-block: clamp(2.75rem, 6vw, 5rem); }
+.lc-hero-griglia { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.lc-hero-cop { max-width: 11rem; }
+.lc-sottotitolo { margin: -0.2em 0 1.1em; font-family: var(--display); font-size: var(--t-item); font-weight: 500; letter-spacing: -0.015em; color: var(--on-deep); }
+.lc-hero .badge { color: var(--on-deep-2); border-color: var(--deep-line); }
+.lc-hero .btn-secondario { background: var(--on-deep); color: var(--deep); border-color: var(--on-deep); }
+.lc-hero .link-arrow { color: var(--accent-lift); }
+
+@media (min-width: 820px) {
+  .lc-hero-griglia { grid-template-columns: minmax(0, 1fr) 16rem; gap: clamp(2rem, 6vw, 5rem); }
+  .lc-hero-cop { max-width: none; }
+}
+
+.lc-scheda { margin: 1.5rem 0 0; display: grid; gap: 0.9rem; }
+.lc-scheda dt { font-size: var(--t-meta); color: var(--text-3); }
+.lc-scheda dd { margin: 0.1rem 0 0; font-weight: 500; }
+.lc-risposta { margin: 0.9rem 0 0; font-size: var(--t-meta); color: var(--text-2); }
+.lc-nota { margin: 1.25rem 0; padding-left: 0.9rem; border-left: 3px solid var(--line-strong); font-size: 0.95rem; color: var(--text-2); }
+
+/* Formazione: un corso per riga, con sotto il libro collegato */
+.lc-corsi { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+
+.lc-corso {
+  display: grid;
+  gap: 1rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.lc-corso h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.lc-corso-formato { margin: 0; font-size: var(--t-meta); font-weight: 500; color: var(--accent-deep); }
+.lc-corso-corpo > .lead { margin-bottom: 1.5rem; max-width: var(--measure); }
+.lc-corso-corpo > .ticks { margin-bottom: 1.75rem; }
+
+@media (min-width: 920px) {
+  .lc-corso { grid-template-columns: var(--col-label) var(--col-body); }
+}
+
+.lc-collegato {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  max-width: 40rem;
+  margin-top: 2rem;
+  padding: 1.1rem;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.lc-collegato .cop { box-shadow: none; }
+.lc-collegato p { margin: 0 0 0.35rem; }
+.lc-collegato-etichetta { font-size: var(--t-meta); color: var(--text-3); }
+.lc-collegato-titolo { font-family: var(--display); font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+.lc-collegato-frase { font-size: 0.96rem; line-height: 1.55; color: var(--text-2); margin-bottom: 0.6rem !important; }
+
+/* Home: formazione e servizi, una riga ciascuno */
+.lc-righe { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+.lc-righe li { border-bottom: 1px solid var(--line-strong); }
+
+.lc-righe a {
+  position: relative;
+  display: grid;
+  gap: 0.2rem var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 1.1rem 2.5rem 1.15rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lc-righe strong { font-family: var(--display); font-size: var(--t-item); font-weight: 600; letter-spacing: -0.018em; }
+.lc-righe span { color: var(--text-2); line-height: 1.5; }
+.lc-righe a::after { content: "→"; position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); color: var(--accent); transition: transform 0.2s var(--ease); }
+.lc-righe a:hover strong { color: var(--accent-deep); }
+.lc-righe a:hover::after { transform: translate(3px, -50%); }
+
+@media (min-width: 920px) {
+  .lc-righe a { grid-template-columns: var(--col-label) var(--col-body); align-items: baseline; padding-block: 1.3rem; }
+}
