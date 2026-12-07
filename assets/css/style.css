@@ -2643,3 +2643,236 @@ a.cliente-logo:hover { border-color: var(--accent); }
 .numeri-chiusura .numeri-articolo { margin: -0.5rem 0 1.25rem; }
 .numeri-chiusura p { margin: 0 0 1.25rem; max-width: var(--measure); color: var(--on-deep-2); font-size: 1.05rem; }
 @media (max-width: 919px) { .numeri-chiusura > span { display: none; } }
+
+/* --------------------------------------------------------------------------
+   35. Pagina AI e continuità (/ai-e-continuita/)
+   Stessi colori e caratteri del resto del sito. Ogni sezione ha una forma
+   diversa: righe con l'ora, griglia irregolare, etichette, tre gradini.
+   -------------------------------------------------------------------------- */
+
+.cont-hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.75rem, 5.5vw, 4.5rem); }
+.cont-hero h1 { font-size: var(--t-display); line-height: 1.02; letter-spacing: -0.04em; max-width: 14em; }
+.cont-hero .lead { max-width: 58ch; }
+
+.cont-hero-azioni {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.cont-hero-nota { margin: 0; font-size: var(--t-meta); color: var(--on-deep-2); }
+
+/* --- Se succedesse domani: una giornata, quattro momenti --- */
+.cont-a-lato { margin-top: 1rem; max-width: 30ch; color: var(--text-2); font-size: 0.99rem; }
+
+.cont-casi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--text);
+}
+
+.cont-casi li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem 1.75rem;
+  padding: 1.35rem 0 1.45rem;
+  border-bottom: 1px solid var(--line-strong);
+  transition: padding-left 0.2s var(--ease);
+}
+
+.cont-ora {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.cont-casi h3 { margin: 0 0 0.4rem; }
+.cont-casi p { margin: 0; max-width: var(--measure); color: var(--text-2); font-size: 1rem; line-height: 1.6; }
+
+@media (min-width: 600px) {
+  .cont-casi li { grid-template-columns: 4.25rem minmax(0, 1fr); }
+  .cont-ora { padding-top: 0.3rem; }
+}
+
+@media (min-width: 920px) {
+  .cont-fisso { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .cont-casi li:hover { padding-left: 0.5rem; }
+}
+
+/* --- Benefici: griglia irregolare su fondo scuro --- */
+.cont-griglia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--deep-line);
+  border: 1px solid var(--deep-line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.cont-voce {
+  background: var(--deep);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  transition: background-color 0.2s var(--ease);
+}
+
+.cont-voce:hover { background: var(--deep-2); }
+.cont-voce h3 { margin: 0 0 0.55rem; color: var(--on-deep); }
+.cont-voce p { margin: 0; max-width: 46ch; font-size: 0.98rem; line-height: 1.6; color: var(--on-deep-2); }
+
+.cont-voce-grande h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.8rem); letter-spacing: -0.025em; line-height: 1.15; }
+
+.cont-mappa {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cont-mappa li {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--deep-line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--on-deep-2);
+}
+
+.cont-mappa li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent-lift);
+  vertical-align: 0.08em;
+}
+
+@media (min-width: 760px) {
+  .cont-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cont-voce-grande { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1040px) {
+  .cont-griglia { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cont-voce-grande { grid-column: 1 / 3; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem; }
+  .cont-voce:not(.cont-voce-grande) { grid-column: span 1; }
+  .cont-griglia > .cont-voce:nth-child(2),
+  .cont-griglia > .cont-voce:nth-child(3),
+  .cont-griglia > .cont-voce:nth-child(4),
+  .cont-griglia > .cont-voce:nth-child(5) { grid-column: span 1; }
+}
+
+/* --- Destinatari: etichette --- */
+.cont-destinatari {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cont-destinatari li {
+  padding: 0.55rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+.cont-nota-chiara { color: var(--text-2); font-size: 0.99rem; }
+
+/* --- Tre livelli: tre gradini che salgono --- */
+.cont-livelli {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.cont-livello {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.5rem 1.6rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.cont-livello::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  top: -1px;
+  height: 3px;
+  width: 2.5rem;
+  background: var(--accent);
+  border-radius: 0 0 3px 3px;
+}
+
+.cont-livello:nth-child(2)::before { width: 5rem; }
+.cont-livello:nth-child(3)::before { width: 7.5rem; }
+
+.cont-livello-n {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: var(--t-meta);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cont-livello h3 { margin: 0 0 0.6rem; }
+.cont-livello p { margin: 0; font-size: 0.98rem; line-height: 1.6; color: var(--text-2); }
+
+.cont-livelli-nota { margin: 1.75rem 0 0; color: var(--text-2); font-size: 0.99rem; }
+
+@media (min-width: 900px) {
+  .cont-livelli { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: end; }
+  .cont-livello:nth-child(2) { padding-top: 2.75rem; }
+  .cont-livello:nth-child(3) { padding-top: 4rem; }
+}
+
+/* --- Cosa faccio io e cosa no --- */
+.cont-chiaro {
+  max-width: 42rem;
+  padding: 1.4rem 1.5rem 1.5rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.cont-chiaro h3 { margin: 0 0 0.6rem; }
+.cont-chiaro p { font-size: 0.99rem; line-height: 1.6; color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cont-casi li, .cont-voce { transition: none; }
+}
+
+/* Home, "Cosa posso fare per te" con quattro servizi: due per riga, quattro in fila sugli schermi larghi */
+@media (min-width: 860px) and (max-width: 1139px) {
+  .servizi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .servizio:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .servizio:nth-child(even) { padding-right: 0; }
+  .servizio:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
+}
+@media (min-width: 1140px) {
+  .servizi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .servizio { padding-inline: clamp(1rem, 1.6vw, 1.6rem); }
+}
+
+/* Testata con sei voci: fra 961 e 1180 px il nome accanto al logo lascia posto al menu */
+@media (min-width: 961px) and (max-width: 1180px) {
+  .brand-nome { display: none; }
+  .nav { gap: 0.5rem; }
+}

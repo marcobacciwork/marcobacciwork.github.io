@@ -8,6 +8,7 @@
     <div class="header-right">
     <nav class="nav" id="nav" aria-label="Navigazione principale">
       <a href="{{ '/servizi/' | relative_url }}" {% if page.nav == 'servizi' %}aria-current="page"{% endif %}>Servizi</a>
+      <a href="{{ '/ai-e-continuita/' | relative_url }}" {% if page.nav == 'continuita' %}aria-current="page"{% endif %}>AI e continuità</a>
       {%- assign strumenti_online = site.data.strumenti | where: "stato", "online" %}
       {% if strumenti_online.size > 0 %}<a href="{{ '/strumenti/' | relative_url }}" {% if page.nav == 'strumenti' %}aria-current="page"{% endif %}>Strumenti</a>{% endif %}
       <a href="{{ '/libri/' | relative_url }}" {% if page.nav == 'libri' %}aria-current="page"{% endif %}>Libri</a>
