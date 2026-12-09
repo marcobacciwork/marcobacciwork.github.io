@@ -12,7 +12,7 @@ layout: default
       <p class="lead">{{ l.descrizione }}</p>
       <div class="lc-azioni">
         {% include libro-acquisto.html l=l %}
-        {% if l.corso.titolo != "" %}<a class="link-arrow link-giu" href="#corso">Vada al corso</a>{% endif %}
+        {% if l.corso.titolo != "" %}<a class="link-arrow link-giu" href="#corso">Vai al corso</a>{% endif %}
       </div>
     </div>
     <div class="lc-hero-cop">{% include libro-copertina.html l=l %}</div>
@@ -35,7 +35,7 @@ layout: default
       <ul class="ticks" style="margin-bottom:2rem">
         {% for p in l.corso.punti %}<li>{{ p }}</li>{% endfor %}
       </ul>
-      <a class="btn btn-primary btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Richieda un preventivo</a>
+      <a class="btn btn-primary btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
       <p class="lc-risposta">Rispondo entro 2 giorni lavorativi con una proposta scritta.</p>
       {% if l.corso.nota %}<p class="lc-nota">{{ l.corso.nota }}</p>{% endif %}
     </div>

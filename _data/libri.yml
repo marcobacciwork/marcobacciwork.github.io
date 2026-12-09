@@ -8,7 +8,7 @@
 
 - id: ai-act
   titolo: "AI Act in un'ora"
-  sottotitolo: "La guida essenziale per professionisti e piccole imprese"
+  sottotitolo: "Le regole sull'intelligenza artificiale spiegate a professionisti e imprese"
   stato: "in preparazione"
   amazon: ""
   pagina: "/ai-act/"
@@ -20,14 +20,14 @@
   frase_corso: "Il workshop segue il libro: chi partecipa lo può usare come traccia, prima e dopo l'incontro."
   corso:
     titolo: "Workshop AI Act"
-    formato: "Un incontro di 3 ore, nella Sua sede"
+    formato: "Un incontro di 3 ore, nella tua sede"
     per_chi: "Imprese e studi professionali"
     descrizione: >-
-      Tre ore con Lei e il Suo team per capire cosa prevede il regolamento europeo
-      e cosa cambia per la Sua attività. Si parte dal testo ufficiale e si arriva ai casi del Suo lavoro.
+      Tre ore con te e il tuo team per capire cosa prevede il regolamento europeo
+      e cosa cambia per la tua attività. Si parte dal testo ufficiale e si arriva ai casi del tuo lavoro.
     punti:
       - "Cosa dice il regolamento, con parole normali"
-      - "Cosa riguarda la Sua attività e cosa no"
+      - "Cosa riguarda la tua attività e cosa no"
       - "Domande e casi portati dai partecipanti"
     nota: "È formazione, non consulenza legale."
 

@@ -3,15 +3,15 @@ layout: default
 title: "Contatti"
 nav: prenota
 permalink: /prenota/
-description: "Richieda un preventivo con un modulo breve: formazione, consulenza, automazioni e agenti AI. Rispondo entro 2 giorni lavorativi."
+description: "Richiedi un preventivo con un modulo breve: formazione, consulenza, automazioni e agenti AI. Rispondo entro 2 giorni lavorativi."
 ---
 
 <section class="hero">
   <div class="wrap hero-inner">
     <p class="eyebrow" style="color:var(--brass)">Contatti</p>
-    <h1>Richieda un <em>preventivo</em></h1>
+    <h1>Richiedi un <em>preventivo</em></h1>
     <p class="lead">
-      Mi scriva di cosa ha bisogno con il modulo qui sotto: Le rispondo io entro 2 giorni lavorativi, via email o per telefono.
+      Scrivimi di cosa hai bisogno con il modulo qui sotto: ti rispondo io entro 2 giorni lavorativi, via email o per telefono.
     </p>
   </div>
 </section>
@@ -20,9 +20,9 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
 <section class="section-tight scrivimi" id="scrivimi">
   <div class="wrap split">
     <div class="scrivimi-intro">
-      <h2>Mi scriva</h2>
+      <h2>Scrivimi</h2>
       <p>
-        Bastano due minuti. Scelga una o più voci e aggiunga due righe sul Suo caso.
+        Bastano due minuti. Scegli una o più voci e aggiungi due righe sul tuo caso.
       </p>
     </div>
 
@@ -37,7 +37,7 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
         <input type="text" name="sito_web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 
         <fieldset class="richiesta-gruppo richiesta-scelte">
-          <legend>Di cosa ha bisogno?</legend>
+          <legend>Di cosa hai bisogno?</legend>
           <div class="richiesta-opzioni">
             <label><input type="checkbox" name="bisogno" value="Formazione per il team"> <span>Formazione per il team</span></label>
             <label><input type="checkbox" name="bisogno" value="Intervento a un convegno o evento"> <span>Intervento a un convegno o evento</span></label>
@@ -50,7 +50,7 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
         </fieldset>
 
         <div class="richiesta-gruppo">
-          <label class="richiesta-campo">Descriva in breve
+          <label class="richiesta-campo">Descrivi in breve
             <textarea name="descrizione" rows="4" maxlength="2000" placeholder="Per esempio: che lavoro fate, quante persone siete, cosa vorreste migliorare"></textarea>
           </label>
         </div>
@@ -75,16 +75,16 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
           <p class="richiesta-errore" id="richiesta-errore" role="alert" hidden></p>
           <button class="btn btn-primary btn-grande" type="submit">Invia la richiesta</button>
           <p class="richiesta-nota">
-            Uso questi dati solo per risponderLe. Dettagli nella
+            Uso questi dati solo per risponderti. Dettagli nella
             <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.
-            <span class="richiesta-tempi">Le rispondo io entro 2 giorni lavorativi, via email o per telefono.</span>
+            <span class="richiesta-tempi">Ti rispondo io entro 2 giorni lavorativi, via email o per telefono.</span>
           </p>
         </div>
       </form>
 
       <div class="richiesta-ok" id="richiesta-ok" hidden tabindex="-1">
-        <p class="richiesta-ok-titolo">Grazie, ho ricevuto la Sua richiesta.</p>
-        <p>Le arriverà un'email di conferma e Le risponderò io entro 2 giorni lavorativi, via email o per telefono.</p>
+        <p class="richiesta-ok-titolo">Grazie, ho ricevuto la tua richiesta.</p>
+        <p>Ti arriverà un'email di conferma e ti risponderò io entro 2 giorni lavorativi, via email o per telefono.</p>
       </div>
 
       <script>
@@ -119,10 +119,10 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
             segna();
             if (f.sito_web.value) return;
             var scelte = Array.prototype.map.call(f.querySelectorAll('input[name="bisogno"]:checked'), function (c) { return c.value; });
-            if (!scelte.length) { mostra('Scelga almeno una voce in "Di cosa ha bisogno?".'); f.querySelector('input[name="bisogno"]').focus(); return; }
-            if (!f.nome.value.trim()) { mostra('Scriva nome e cognome.'); f.nome.focus(); return; }
-            if (!f.email.checkValidity() || !f.email.value.trim()) { mostra('Controlli l\'indirizzo email.'); f.email.focus(); return; }
-            if (!telefonoValido()) { mostra('Controlli il numero di telefono: servono almeno 6 cifre, senza lettere.'); f.telefono.focus(); return; }
+            if (!scelte.length) { mostra('Scegli almeno una voce in "Di cosa hai bisogno?".'); f.querySelector('input[name="bisogno"]').focus(); return; }
+            if (!f.nome.value.trim()) { mostra('Scrivi nome e cognome.'); f.nome.focus(); return; }
+            if (!f.email.checkValidity() || !f.email.value.trim()) { mostra('Controlla l\'indirizzo email.'); f.email.focus(); return; }
+            if (!telefonoValido()) { mostra('Controlla il numero di telefono: servono almeno 6 cifre, senza lettere.'); f.telefono.focus(); return; }
             var dati = new URLSearchParams();
             scelte.forEach(function (v) { dati.append('{{ site.modulo_richieste.bisogno }}', v); });
             dati.append('{{ site.modulo_richieste.descrizione }}', f.descrizione.value.trim());
@@ -152,20 +152,20 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
 <section class="section-tight section-warm" id="call">
   <div class="wrap split">
     <div>
-      <h2>Preferisce parlarne a voce?</h2>
-      <p style="color:var(--muted);margin-bottom:1.5rem">Può prenotare una call gratuita di 20 minuti.</p>
+      <h2>Preferisci parlarne a voce?</h2>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Puoi prenotare una call gratuita di 20 minuti.</p>
       <h3 class="sottotitolo">Cosa conviene preparare</h3>
       <ul class="ticks" style="margin-bottom:2rem">
-        <li>Che lavoro fa e quante persone lavorano con Lei</li>
-        <li>Una o due attività su cui vorrebbe lavorare</li>
-        <li>I programmi che usa tutti i giorni</li>
+        <li>Che lavoro fai e quante persone lavorano con te</li>
+        <li>Una o due attività su cui vorresti lavorare</li>
+        <li>I programmi che usi tutti i giorni</li>
       </ul>
 
       <h3 class="sottotitolo">Come funziona</h3>
       <ul class="ticks ticks-open">
         <li>Videochiamata, con il link nell'email di conferma</li>
         <li>Nessun materiale da mandare prima</li>
-        <li>Se serve un preventivo, glielo mando per iscritto nei giorni successivi</li>
+        <li>Se serve un preventivo, te lo mando per iscritto nei giorni successivi</li>
       </ul>
     </div>
 
@@ -177,10 +177,10 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
       {% endcomment %}
       <div class="booking-frame" id="booking-frame" data-src="{{ site.booking_url }}?embed=true">
         <div class="booking-gate">
-          <p class="booking-gate-title">Scelga giorno e ora</p>
+          <p class="booking-gate-title">Scegli giorno e ora</p>
           <p class="booking-gate-text">
-            Il calendario è fornito da Cal.com. Lo carico solo quando lo apre:
-            prima il Suo browser non contatta servizi esterni.
+            Il calendario è fornito da Cal.com. Lo carico solo quando lo apri:
+            prima il tuo browser non contatta servizi esterni.
           </p>
           <a class="btn btn-primary" id="booking-open" href="{{ site.booking_url }}" target="_blank" rel="noopener">Apri il calendario</a>
           <p class="booking-gate-note">
@@ -208,7 +208,7 @@ description: "Richieda un preventivo con un modulo breve: formazione, consulenza
       </script>
 
       <p style="margin-top:1.2rem;font-size:0.9rem;color:var(--muted)">
-        Il calendario non si carica? Mi scriva a
+        Il calendario non si carica? Scrivimi a
         <a href="mailto:{{ site.author.email }}" style="color:var(--brass-deep)">{{ site.author.email }}</a>
         oppure mi chiami al
         <a href="tel:{{ site.author.telefono_link }}" style="color:var(--brass-deep)">{{ site.author.telefono }}</a>{% if site.author.whatsapp %},
