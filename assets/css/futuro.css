@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Stile "futuro": tutto il sito su fondo scuro, etichette tecniche, bordi
+   sottili e un po' di luce sui pulsanti. Si carica dopo style.css e cambia
+   solo colori e dettagli: per tornare al sito chiaro basta togliere la riga
+   che carica questo file in _layouts/default.html.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  --bg:          #0B1120;
+  --bg-alt:      #0F172A;
+  --surface:     #131C31;
+
+  --text:        #EDF1F7;
+  --text-2:      #A6B1C5;
+  --text-3:      #7F8AA0;
+
+  --accent-soft: rgba(51, 85, 255, 0.16);
+  --accent-testo: #8FA3FF;            /* blu leggibile come testo su fondo scuro */
+
+  --line:        rgba(237, 241, 247, 0.10);
+  --line-strong: rgba(237, 241, 247, 0.18);
+
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 26px 54px -26px rgba(0, 0, 0, 0.8);
+  --bagliore:    0 0 0 1px rgba(124, 149, 255, 0.28), 0 10px 30px -10px rgba(51, 85, 255, 0.75);
+}
+
+/* --- Etichette sopra i titoli: carattere da terminale, in una pastiglia --- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(51, 85, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-testo);
+}
+.eyebrow::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-lift);
+}
+
+.badge, .meta { font-family: var(--mono); letter-spacing: 0.02em; }
+
+/* --- Pulsanti: luce sotto il principale --- */
+.btn-primary,
+.section-dark .btn-primary, .hero .btn-primary, .optin .btn-primary {
+  border-color: var(--accent-lift);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--bagliore);
+}
+.btn-primary:hover { background: #4664FF; }
+.btn-outline, .btn-secondario { background: transparent; }
+.btn-outline:hover, .btn-secondario:hover { background: rgba(237, 241, 247, 0.07); }
+.lc-hero .btn-secondario { background: transparent; color: var(--on-deep); border-color: rgba(237, 241, 247, 0.28); }
+
+/* --- Apertura: una luce blu dietro il titolo, filo in basso --- */
+.hero { border-bottom: 1px solid var(--line); }
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgba(51, 85, 255, 0.22), transparent 70%);
+  pointer-events: none;
+}
+.hero > .wrap { z-index: 1; }
+.hero-punti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* --- Fili che nel sito chiaro erano neri --- */
+.lc-righe, .lc-corsi { border-top-color: var(--line-strong); }
+
+/* --- Riquadri: bordo sottile, luce al passaggio --- */
+a.lc-libro:hover, a.card:hover, .card-hover:hover {
+  border-color: var(--accent-lift);
+  box-shadow: 0 0 0 1px rgba(124, 149, 255, 0.2), 0 18px 40px -22px rgba(51, 85, 255, 0.6);
+}
+
+/* --- Copertine disegnate: si devono staccare dal fondo scuro --- */
+.cop {
+  background: linear-gradient(160deg, #24345F, #131C31 65%);
+  outline: 1px solid rgba(237, 241, 247, 0.14);
+  outline-offset: -1px;
+}
+
+/* --- Schede dei libri: titoli e collegamenti alla stessa altezza --- */
+.lc-libro-testo { display: flex; flex-direction: column; height: 100%; }
+.lc-libro-testo > .link-arrow, .lc-libro-testo > .badge { margin-top: auto; align-self: flex-start; }
+@media (min-width: 820px) {
+  .lc-libro { grid-template-rows: auto 1fr; }
+  .lc-libro h3 { min-height: 1.3em; }
+}
+
+/* --- Moduli --- */
+input, select, textarea { color-scheme: dark; }
+.richiesta-campo [aria-invalid="true"] { border-color: #F97066; background: rgba(249, 112, 102, 0.08); }
+
+/* ==========================================================================
+   Prima | Dopo (home) — dati in _data/prima-dopo.yml
+   ========================================================================== */
+
+.pd-mestieri { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+
+.pd-mestiere, .pd-scelta button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.pd-mestiere:hover, .pd-scelta button:hover { color: var(--text); border-color: var(--text-3); }
+.pd-mestiere[aria-pressed="true"], .pd-scelta button[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent-lift);
+  color: #fff;
+}
+
+.pd-scheda {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.pd-scheda[hidden] { display: none; }
+.pd-scheda h3 { margin: 0 0 1.25rem; font-size: var(--t-item); }
+
+/* L'interruttore: due sole posizioni, si vede solo su telefono */
+.pd-scelta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+.pd-scelta button { border-color: transparent; }
+
+.pd-lati { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+
+.pd-lato { padding: 1.1rem 1.2rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-alt); }
+.pd-lato-dopo { border-color: rgba(124, 149, 255, 0.45); background: rgba(51, 85, 255, 0.09); }
+.pd-lato h4 { margin: 0 0 0.8rem; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-3); }
+.pd-lato-dopo h4 { color: var(--accent-testo); }
+.pd-lato ol { margin: 0; padding: 0; list-style: none; counter-reset: passo; display: grid; gap: 0.7rem; }
+.pd-lato li { counter-increment: passo; display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.5rem; line-height: 1.5; color: var(--text-2); }
+.pd-lato-dopo li { color: var(--text); }
+.pd-lato li::before { content: counter(passo, decimal-leading-zero); font-family: var(--mono); font-size: 0.78rem; line-height: 2; color: var(--text-3); }
+.pd-lato-dopo li::before { color: var(--accent-testo); }
+
+.pd-piede { margin: 1.25rem 0 0; }
+
+/* Telefono: un lato alla volta. Senza JavaScript restano visibili tutti e due. */
+.pd-attivo .pd-scheda[data-lato="prima"] .pd-lato-dopo,
+.pd-attivo .pd-scheda[data-lato="dopo"] .pd-lato-prima { display: none; }
+
+@media (min-width: 820px) {
+  .pd-scelta { display: none; }
+  .pd-lati { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .pd-attivo .pd-scheda[data-lato] .pd-lato { display: block; }
+}
+html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
+
+/* ==========================================================================
+   Calcolatore delle ore (home) — numeri in _data/calcolatore.yml
+   ========================================================================== */
+
+.calc {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+.calc[hidden] { display: none; }
+
+.calc-campi { display: grid; gap: 1.4rem; }
+.calc-campo label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; font-weight: 500; }
+.calc-campo output { font-family: var(--mono); font-size: 0.85rem; color: var(--accent-testo); white-space: nowrap; }
+.calc-campo input[type="range"] { width: 100%; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+.calc-esito { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-content: start; }
+.calc-numero { padding: 1.1rem 1.2rem; border: 1px solid rgba(124, 149, 255, 0.45); border-radius: var(--radius); background: rgba(51, 85, 255, 0.09); }
+.calc-numero span { display: block; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-testo); }
+.calc-numero strong { display: block; margin-top: 0.3rem; font-family: var(--display); font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.calc-nota { grid-column: 1 / -1; margin: 0; font-size: var(--t-meta); line-height: 1.55; color: var(--text-3); }
+.calc-esito .btn { grid-column: 1 / -1; justify-self: start; }
+
+@media (min-width: 820px) {
+  .calc { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-punti { display: none; }
+}
+
+/* --- Testi blu: su fondo scuro passano al blu chiaro (elenco ricavato da style.css) --- */
+.eyebrow,
+.link-arrow,
+.link-arrow:hover,
+.card-mark,
+.case-tag,
+.faq summary:hover,
+.prose li::marker,
+.prose a,
+.prose a:hover,
+.social-freccia,
+.project-body .project-claim,
+.post-item:hover .post-title,
+.esempi-salti a:hover,
+.mestiere-freccia,
+.mestiere:hover .mestiere-titolo,
+.servizio-n,
+.servizio:hover h3,
+.cont-ora,
+.cont-livello-n,
+.lc-libro-corso,
+.lc-corso-formato,
+.lc-righe a::after,
+.lc-righe a:hover strong,
+.inizia-voce::after,
+.inizia-contatti a:hover { color: var(--accent-testo); }
+.inizia-voce-prima::after { color: #fff; }

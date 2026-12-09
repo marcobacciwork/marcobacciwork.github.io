@@ -6,6 +6,7 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
 
 <!-- ============ APERTURA ============ -->
 <section class="hero hero-home">
+  <canvas class="hero-punti" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Libri, formazione e consulenza sull'<em>intelligenza artificiale.</em></h1>
     <p class="lead">
@@ -30,6 +31,30 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
       <h2>A ogni libro il suo corso</h2>
     </div>
     {% include libri-griglia.html %}
+  </div>
+</section>
+
+<!-- ============ PRIMA E DOPO (dati in _data/prima-dopo.yml) ============ -->
+<section class="section section-warm" id="esempi">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Prima e dopo</p>
+      <h2>Cosa cambia nel tuo lavoro</h2>
+      <p class="lead">Scegli il tuo mestiere e confronta come si fa oggi con come si fa dopo.</p>
+    </div>
+    {% include prima-dopo.html %}
+  </div>
+</section>
+
+<!-- ============ CALCOLATORE DELLE ORE (numeri in _data/calcolatore.yml) ============ -->
+<section class="section" id="ore">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Calcolatore</p>
+      <h2>Quante ore puoi recuperare</h2>
+      <p class="lead">Sposta i cursori sui numeri della tua settimana.</p>
+    </div>
+    {% include calcolatore.html %}
   </div>
 </section>
 

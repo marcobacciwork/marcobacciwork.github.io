@@ -1,0 +1,58 @@
+{%- comment %} Prima | Dopo: un esempio per mestiere (dati in _data/prima-dopo.yml).
+   Su computer i due lati stanno affiancati; su telefono un interruttore ne mostra uno alla volta.
+   Senza JavaScript si vedono tutti gli esempi, uno sotto l'altro. {% endcomment -%}
+<div class="pd" id="prima-dopo">
+  <div class="pd-mestieri" role="group" aria-label="Scegli il tuo mestiere">
+    {% for m in site.data.prima-dopo %}
+    <button class="pd-mestiere" type="button" data-mestiere="{{ m.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ m.nome }}</button>
+    {% endfor %}
+  </div>
+
+  {% for m in site.data.prima-dopo %}
+  <article class="pd-scheda" data-scheda="{{ m.id }}" data-lato="prima">
+    <h3>{{ m.titolo }}</h3>
+    <div class="pd-scelta" role="group" aria-label="Mostra prima o dopo">
+      <button type="button" data-mostra="prima" aria-pressed="true">Prima</button>
+      <button type="button" data-mostra="dopo" aria-pressed="false">Dopo</button>
+    </div>
+    <div class="pd-lati">
+      <section class="pd-lato pd-lato-prima">
+        <h4>Prima · a mano</h4>
+        <ol>{% for p in m.prima %}<li>{{ p }}</li>{% endfor %}</ol>
+      </section>
+      <section class="pd-lato pd-lato-dopo">
+        <h4>Dopo · con l'AI impostata sul tuo lavoro</h4>
+        <ol>{% for p in m.dopo %}<li>{{ p }}</li>{% endfor %}</ol>
+      </section>
+    </div>
+    <p class="pd-piede"><a class="link-arrow" href="{{ '/esempi/' | relative_url }}#{{ m.id }}">Guarda altri esempi</a></p>
+  </article>
+  {% endfor %}
+</div>
+<script>
+  (function () {
+    var pd = document.getElementById('prima-dopo');
+    if (!pd) return;
+    document.documentElement.classList.add('pd-js');
+    pd.classList.add('pd-attivo');
+    var schede = pd.querySelectorAll('.pd-scheda'), mestieri = pd.querySelectorAll('.pd-mestiere');
+    function scegli(id) {
+      schede.forEach(function (s) { s.hidden = s.getAttribute('data-scheda') !== id; });
+      mestieri.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mestiere') === id)); });
+    }
+    scegli(mestieri[0].getAttribute('data-mestiere'));
+    pd.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      if (b.hasAttribute('data-mestiere')) return scegli(b.getAttribute('data-mestiere'));
+      var lato = b.getAttribute('data-mostra');
+      /* il lato scelto vale per tutti i mestieri */
+      schede.forEach(function (s) {
+        s.setAttribute('data-lato', lato);
+        s.querySelectorAll('.pd-scelta button').forEach(function (x) {
+          x.setAttribute('aria-pressed', String(x.getAttribute('data-mostra') === lato));
+        });
+      });
+    });
+  })();
+</script>

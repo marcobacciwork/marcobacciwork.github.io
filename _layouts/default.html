@@ -15,6 +15,7 @@
 <link rel="preload" href="{{ '/assets/fonts/space-grotesk.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/futuro.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 {% comment %}
@@ -159,6 +160,50 @@
     };
     aggiorna();
     window.addEventListener('scroll', aggiorna, { passive: true });
+  })();
+  /* Punti collegati che si muovono piano dietro il titolo della home.
+     Solo su schermi larghi e senza "riduci movimento"; si fermano quando
+     l'apertura esce dallo schermo o la scheda del browser è nascosta. */
+  (function () {
+    var c = document.querySelector('.hero-punti');
+    if (!c || !c.getContext) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 819px)').matches) return;
+    var x = c.getContext('2d'), w, h, punti = [], attivo = true, id = 0;
+    function misura() {
+      var r = c.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+      w = r.width; h = r.height; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0);
+    }
+    misura();
+    for (var i = 0; i < 34; i++) punti.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25 });
+    function passo() {
+      x.clearRect(0, 0, w, h);
+      for (var i = 0; i < punti.length; i++) {
+        var p = punti[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx = -p.vx;
+        if (p.y < 0 || p.y > h) p.vy = -p.vy;
+        for (var j = i + 1; j < punti.length; j++) {
+          var q = punti[j], dx = p.x - q.x, dy = p.y - q.y, dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            x.strokeStyle = 'rgba(124,149,255,' + (0.22 * (1 - dist / 150)).toFixed(3) + ')';
+            x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q.x, q.y); x.stroke();
+          }
+        }
+        x.fillStyle = 'rgba(124,149,255,0.75)';
+        x.beginPath(); x.arc(p.x, p.y, 1.8, 0, 6.283); x.fill();
+      }
+      if (attivo) id = requestAnimationFrame(passo);
+    }
+    function accendi(si) {
+      if (si === attivo) return;
+      attivo = si; cancelAnimationFrame(id);
+      if (si) id = requestAnimationFrame(passo);
+    }
+    passo();
+    window.addEventListener('resize', misura);
+    document.addEventListener('visibilitychange', function () { accendi(!document.hidden); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { accendi(e[0].isIntersecting && !document.hidden); }).observe(c);
   })();
 </script>
 </body>

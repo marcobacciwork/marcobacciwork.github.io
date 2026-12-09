@@ -1,0 +1,64 @@
+# Blocco "Prima | Dopo" in home (_includes/prima-dopo.html).
+# Un esempio per mestiere: come si fa oggi a mano e come si fa con l'AI impostata sul tuo lavoro.
+# Regole: solo cose che so fare davvero, niente numeri o risultati promessi, niente clienti nominati.
+# "id" è lo stesso di _data/esempi.yml: il collegamento in fondo porta a /esempi/#id.
+
+- id: hotel
+  nome: "Hotel"
+  titolo: "Rispondere alle email degli ospiti in più lingue"
+  prima:
+    - "Leggi la richiesta e la traduci per capirla bene"
+    - "Controlli disponibilità e tariffe"
+    - "Scrivi la risposta da capo, in una lingua che non è la tua"
+  dopo:
+    - "Incolli la richiesta: l'AI prepara una bozza nella lingua dell'ospite"
+    - "La bozza segue il tono e le regole della tua struttura, scritte una volta sola"
+    - "Tu controlli date e tariffe sul gestionale e invii"
+
+- id: edili-impiantisti
+  nome: "Edilizia e impianti"
+  titolo: "Scrivere un preventivo dopo il sopralluogo"
+  prima:
+    - "Torni dal sopralluogo con appunti e foto sparsi"
+    - "La sera riscrivi tutto al computer, voce per voce"
+    - "Ogni preventivo esce con una forma diversa"
+  dopo:
+    - "Finito il sopralluogo detti una nota vocale con lavori e misure"
+    - "L'AI la trasforma in una bozza ordinata, sul tuo modello di preventivo"
+    - "Tu controlli quantità e prezzi e la mandi al cliente"
+
+- id: officine-artigiani
+  nome: "Officine e artigiani"
+  titolo: "Preparare un preventivo da una nota vocale"
+  prima:
+    - "Prendi nota su un foglio mentre lavori"
+    - "Il preventivo lo scrivi a fine giornata, quando trovi il tempo"
+    - "Qualche voce resta fuori e te ne accorgi dopo"
+  dopo:
+    - "Detti al telefono cosa c'è da fare e i ricambi che servono"
+    - "L'AI prepara la bozza con le voci in ordine, sul tuo modello"
+    - "Tu controlli prezzi e tempi e la consegni al cliente"
+
+- id: studi-tecnici
+  nome: "Studi tecnici"
+  titolo: "Scrivere la prima bozza di una relazione tecnica"
+  prima:
+    - "Parti da una relazione vecchia e la adatti"
+    - "Ricopi dati e misure dagli appunti"
+    - "Rileggi più volte per togliere i resti del lavoro precedente"
+  dopo:
+    - "Dai all'AI i tuoi appunti e lo schema che usi di solito"
+    - "Ricevi una prima bozza con i capitoli già in ordine"
+    - "Tu verifichi dati, misure e riferimenti normativi, e firmi"
+
+- id: studi-professionali
+  nome: "Studi professionali"
+  titolo: "Scrivere una lettera a un cliente"
+  prima:
+    - "Cerchi una lettera simile tra quelle già inviate"
+    - "La riscrivi cambiando nomi, date e riferimenti"
+    - "Controlli che non sia rimasto nulla del cliente precedente"
+  dopo:
+    - "Parti dai tuoi appunti e dai modelli dello studio"
+    - "L'AI prepara la bozza nel tono dello studio"
+    - "Tu controlli contenuto e riferimenti e invii"

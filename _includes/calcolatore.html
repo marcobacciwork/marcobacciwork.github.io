@@ -1,0 +1,45 @@
+{%- comment %} Calcolatore delle ore: tre cursori e una somma (numeri in _data/calcolatore.yml).
+   Il conto si fa nel browser di chi visita: nessun dato viene inviato o salvato.
+   Senza JavaScript il riquadro non compare. {% endcomment -%}
+<div class="calc" id="calcolatore" hidden>
+  <div class="calc-campi">
+    {% for v in site.data.calcolatore.voci %}
+    <div class="calc-campo">
+      <label for="calc-{{ v.id }}">{{ v.nome }} <output for="calc-{{ v.id }}" id="calc-{{ v.id }}-n">{{ v.inizio }} {{ v.unita }}</output></label>
+      <input type="range" id="calc-{{ v.id }}" min="0" max="{{ v.max }}" step="1" value="{{ v.inizio }}"
+             data-minuti="{{ v.minuti }}" data-periodo="{{ v.periodo }}" data-unita="{{ v.unita }}">
+    </div>
+    {% endfor %}
+  </div>
+  <div class="calc-esito" aria-live="polite">
+    <div class="calc-numero"><span>Ore al mese</span><strong id="calc-mese">0</strong></div>
+    <div class="calc-numero"><span>Ore all'anno</span><strong id="calc-anno">0</strong></div>
+    <p class="calc-nota">
+      Stima indicativa. Conto
+      {% for v in site.data.calcolatore.voci %}{{ v.minuti }} minuti per {% if v.id == 'email' %}ogni email{% elsif v.id == 'preventivi' %}ogni preventivo{% else %}ogni documento{% endif %}{% if forloop.last %}{% elsif forloop.rindex == 2 %} e {% else %}, {% endif %}{% endfor %},
+      già tolto il tempo per rileggere. Il risultato vero dipende dal tuo lavoro: lo vediamo insieme.
+    </p>
+    <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
+  </div>
+</div>
+<script>
+  (function () {
+    var c = document.getElementById('calcolatore');
+    if (!c) return;
+    c.hidden = false;
+    var campi = c.querySelectorAll('input[type="range"]');
+    function conta() {
+      var minuti = 0;
+      campi.forEach(function (i) {
+        var n = Number(i.value);
+        document.getElementById(i.id + '-n').textContent = n + ' ' + i.getAttribute('data-unita');
+        minuti += n * Number(i.getAttribute('data-minuti')) * (i.getAttribute('data-periodo') === 'giorno' ? 22 : 4.33);
+      });
+      var mese = Math.round(minuti / 60);
+      document.getElementById('calc-mese').textContent = mese;
+      document.getElementById('calc-anno').textContent = mese * 11;
+    }
+    c.addEventListener('input', conta);
+    conta();
+  })();
+</script>

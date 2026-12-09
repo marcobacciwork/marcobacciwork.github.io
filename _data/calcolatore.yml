@@ -1,0 +1,29 @@
+# Calcolatore delle ore in home (_includes/calcolatore.html).
+# "minuti" = minuti risparmiati per ogni email, preventivo o documento, GIÀ TOLTO il tempo per rileggere.
+# ATTENZIONE: i minuti qui sotto sono PROVVISORI (9/12/2026), da confermare con Marco prima di pubblicare.
+# "max" è il valore massimo del cursore, "inizio" quello che si vede all'apertura.
+# Il conto: email al giorno × 22 giorni lavorativi; preventivi e documenti a settimana × 4,33 settimane.
+# L'anno conta 11 mesi di lavoro.
+
+voci:
+  - id: email
+    nome: "Email ai clienti al giorno"
+    unita: "email"
+    periodo: giorno
+    minuti: 4
+    max: 60
+    inizio: 12
+  - id: preventivi
+    nome: "Preventivi a settimana"
+    unita: "preventivi"
+    periodo: settimana
+    minuti: 20
+    max: 30
+    inizio: 6
+  - id: documenti
+    nome: "Documenti lunghi da leggere a settimana"
+    unita: "documenti"
+    periodo: settimana
+    minuti: 25
+    max: 20
+    inizio: 4
