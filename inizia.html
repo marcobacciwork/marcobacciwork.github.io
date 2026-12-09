@@ -1,0 +1,58 @@
+---
+layout: default
+title: "Marco Bacci: servizi, formazione, libri e contatti"
+permalink: /inizia/
+essenziale: true
+description: "Consulenza e formazione sull'AI per imprese e studi professionali: servizi, formazione e libri, newsletter e contatti di Marco Bacci."
+---
+
+{% comment %}
+  Pagina a cui porta il QR unico, uguale su biglietto da visita e libri: marcobacci.it/inizia
+  L'indirizzo è stampato: NON cambiarlo. Il contenuto si può cambiare quando serve.
+  "essenziale: true" toglie apertura animata, menu e piè di pagina (vedi _layouts/default.html).
+  Il vecchio QR dei biglietti porta a /prenota/, che resta com'è.
+{% endcomment %}
+
+<section class="inizia">
+  <div class="inizia-testa">
+    <img class="inizia-foto" src="{{ '/assets/img/marco-bacci.jpg' | relative_url }}" alt="Marco Bacci" width="96" height="96">
+    <h1>Marco Bacci</h1>
+    <p>Consulenza e formazione sull'AI per imprese e studi professionali</p>
+  </div>
+
+  <nav class="inizia-voci" aria-label="Dove andare">
+    <a class="inizia-voce inizia-voce-prima" href="{{ '/servizi/' | relative_url }}">
+      <strong>Guarda i servizi</strong>
+      <span>Consulenza, automazioni e agenti AI</span>
+    </a>
+    <a class="inizia-voce" href="{{ '/formazione/' | relative_url }}">
+      <strong>Formazione e libri</strong>
+      <span>I corsi e i libri da cui nascono</span>
+    </a>
+    <a class="inizia-voce" href="{{ '/newsletter/' | relative_url }}">
+      <strong>Ricevi la newsletter del lunedì</strong>
+      <span>Le novità sull'AI che servono al lavoro</span>
+    </a>
+    <a class="inizia-voce" href="{{ '/prenota/#scrivimi' | relative_url }}">
+      <strong>Richiedi un preventivo</strong>
+      <span>Rispondo entro 2 giorni lavorativi</span>
+    </a>
+    <a class="inizia-voce" href="{{ '/prenota/#call' | relative_url }}">
+      <strong>Prenota una call di 20 minuti</strong>
+      <span>Gratuita, in videochiamata</span>
+    </a>
+  </nav>
+
+  <div class="inizia-contatti">
+    <a href="tel:{{ site.author.telefono_link }}">{{ site.author.telefono }}</a>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    <a href="{{ site.linkedin_url }}" rel="noopener">LinkedIn</a>
+  </div>
+
+  <a class="btn btn-outline inizia-salva" href="{{ '/assets/marco-bacci.vcf' | relative_url }}" download>Salva il contatto in rubrica</a>
+
+  <p class="inizia-piede">
+    <a href="{{ '/' | relative_url }}">marcobacci.it</a> · P.IVA {{ site.legal.piva }} ·
+    <a href="{{ '/privacy/' | relative_url }}">Privacy</a>
+  </p>
+</section>

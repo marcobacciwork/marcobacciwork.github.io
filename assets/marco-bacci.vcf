@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Bacci;Marco;;;
+FN:Marco Bacci
+TITLE:Consulente e formatore AI
+TEL;TYPE=CELL:+393522957889
+EMAIL;TYPE=WORK:marco@marcobacci.it
+URL:https://marcobacci.it
+X-SOCIALPROFILE;TYPE=linkedin:https://www.linkedin.com/in/marcobacci-ai/
+END:VCARD

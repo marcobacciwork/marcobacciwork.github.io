@@ -3035,3 +3035,47 @@ a.lc-libro:hover { border-color: var(--accent); box-shadow: var(--shadow-soft); 
 @media (min-width: 920px) {
   .lc-righe a { grid-template-columns: var(--col-label) var(--col-body); align-items: baseline; padding-block: 1.3rem; }
 }
+
+/* --------------------------------------------------------------------------
+   37. Pagina /inizia/ (QR unico di biglietto da visita e libri)
+   Una colonna stretta di pulsanti, pensata per il telefono.
+   -------------------------------------------------------------------------- */
+
+.inizia { width: 100%; max-width: 27rem; margin-inline: auto; padding: 2.5rem var(--gutter) 2.5rem; }
+
+.inizia-testa { text-align: center; margin-bottom: 1.75rem; }
+.inizia-foto { width: 6rem; height: 6rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; display: block; }
+.inizia-testa h1 { font-size: 1.75rem; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+.inizia-testa p { margin: 0; color: var(--text-2); line-height: 1.45; }
+
+.inizia-voci { display: grid; gap: 0.7rem; }
+
+.inizia-voce {
+  position: relative;
+  display: block;
+  padding: 0.95rem 2.75rem 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.inizia-voce strong { display: block; font-family: var(--display); font-size: 1.08rem; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
+.inizia-voce span { display: block; margin-top: 0.15rem; font-size: 0.9rem; color: var(--text-2); line-height: 1.4; }
+.inizia-voce::after { content: "→"; position: absolute; right: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--accent); }
+.inizia-voce:hover { border-color: var(--text-3); background: var(--bg-alt); }
+
+.inizia-voce-prima { background: var(--accent); border-color: var(--accent-deep); color: #fff; }
+.inizia-voce-prima span { color: rgba(255, 255, 255, 0.82); }
+.inizia-voce-prima::after { color: #fff; }
+.inizia-voce-prima:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+
+.inizia-contatti { display: grid; gap: 0.1rem; margin-top: 1.75rem; text-align: center; }
+.inizia-contatti a { padding: 0.55rem 0; color: var(--text); font-weight: 500; text-decoration: none; }
+.inizia-contatti a:hover { color: var(--accent-deep); }
+
+.inizia-salva { display: flex; width: 100%; margin-top: 0.9rem; }
+
+.inizia-piede { margin: 2rem 0 0; text-align: center; font-size: var(--t-meta); color: var(--text-3); }
+.inizia-piede a { color: inherit; }
