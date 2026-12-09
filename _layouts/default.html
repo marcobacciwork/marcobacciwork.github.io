@@ -49,6 +49,7 @@
 </head>
 
 <body>
+{% unless page.essenziale %}
 <div class="splash" id="splash" aria-hidden="true">
   <div class="splash-logo"
        data-orizzontale="{{ '/assets/img/logo/logo-mb-ai-splash.svg' | relative_url }}?v=3"
@@ -113,15 +114,16 @@
     }).catch(chiudi);
   })();
 </script>
+{% endunless %}
 <a class="skip" href="#main">Vai al contenuto</a>
 
-{% include header.html %}
+{% unless page.essenziale %}{% include header.html %}{% endunless %}
 
 <main id="main">
   {{ content }}
 </main>
 
-{% include footer.html %}
+{% unless page.essenziale %}{% include footer.html %}{% endunless %}
 
 <script>
   (function () {
