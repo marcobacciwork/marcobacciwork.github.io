@@ -238,3 +238,19 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .inizia-voce::after,
 .inizia-contatti a:hover { color: var(--accent-testo); }
 .inizia-voce-prima::after { color: #fff; }
+
+/* ------------------------------------------------------------
+   Listino prezzi (pagine /prezzi/ e /automazioni/)
+   ------------------------------------------------------------ */
+.listino { list-style: none; margin: 0; padding: 0; }
+.listino li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.listino .voce { font-weight: 600; }
+.listino .nota { display: block; font-weight: 400; color: var(--text-2); font-size: 0.92em; margin-top: 0.2rem; }
+.listino .prezzo { white-space: nowrap; font-weight: 700; font-size: 1.15em; text-align: right; }
+.listino .prezzo small { display: block; font-weight: 400; color: var(--text-3); font-size: 0.7em; }
+.listino li.pacchetto { border: 1px solid rgba(124, 149, 255, 0.45); background: rgba(51, 85, 255, 0.09); border-radius: var(--radius); padding: 1.1rem 1rem; margin-top: 1.25rem; }
+.set-scheda[hidden] { display: none; }
+.set-scheda { margin-top: 0.5rem; }
+.set-scheda h3 { margin: 0 0 0.25rem; }
+.set-scheda .chi { color: var(--text-2); margin: 0 0 0.5rem; }
+.set-invito { color: var(--text-3); margin: 0.5rem 0 0; }
