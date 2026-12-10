@@ -34,10 +34,12 @@ description: "Marco Bacci, dottore in Ingegneria gestionale. Formazione, consule
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap wrap-narrow prose">
-
-    <h2>Tutto è iniziato molto prima dell'intelligenza artificiale</h2>
+<section class="section storia">
+  <div class="wrap storia-blocco">
+    <div class="storia-foto" role="img" aria-label="Foto da inserire: l'officina di mio padre"><span>Foto da inserire: l'officina di mio padre</span></div>
+    <div class="prose">
+      <p class="eyebrow">01 · Le origini</p>
+      <h2>Tutto è iniziato molto prima dell'intelligenza artificiale</h2>
     <p>Il cantiere chiudeva. La giornata di lavoro no.</p>
     <p>
       Mio padre, artigiano, tornava a casa dopo una giornata di lavoro e doveva occuparsi di email,
@@ -57,8 +59,16 @@ description: "Marco Bacci, dottore in Ingegneria gestionale. Formazione, consule
       alla sua applicazione nelle imprese.
     </p>
     <p>La tecnologia era cambiata. Il problema che volevo risolvere era rimasto lo stesso.</p>
+    </div>
+  </div>
+</section>
 
-    <h2>La tecnologia, vista dall'interno</h2>
+<section class="section section-warm storia">
+  <div class="wrap storia-blocco">
+    <div class="storia-foto" role="img" aria-label="Foto da inserire: un mio ritratto al lavoro"><span>Foto da inserire: un mio ritratto al lavoro</span></div>
+    <div class="prose">
+      <p class="eyebrow">02 · L'esperienza</p>
+      <h2>La tecnologia, vista dall'interno</h2>
     <p>Per due anni e mezzo ho lavorato come Junior Alliance Manager in una grande azienda ICT italiana.</p>
     <p>
       All'interno di un team di tre persone, mi sono occupato della gestione di oltre 60 partnership
@@ -76,8 +86,16 @@ description: "Marco Bacci, dottore in Ingegneria gestionale. Formazione, consule
       Perché il valore della tecnologia non dipende soltanto da ciò che è in grado di fare,
       ma da ciò che permette alle persone di fare meglio.
     </p>
+    </div>
+  </div>
+</section>
 
-    <h2>Oggi, la mia missione</h2>
+<section class="section storia">
+  <div class="wrap storia-blocco">
+    <div class="storia-foto storia-foto-piena"><img src="{{ '/assets/img/chi-sono/corso-21-novembre.jpg' | relative_url }}" alt="Marco Bacci spiega un'automazione durante un corso, novembre 2026" loading="lazy" decoding="async"></div>
+    <div class="prose">
+      <p class="eyebrow">03 · La missione</p>
+      <h2>Oggi, la mia missione</h2>
     <p>
       Ho scelto di mettere queste competenze al servizio delle microimprese, delle PMI,
       dei liberi professionisti e degli studi professionali.
@@ -96,6 +114,12 @@ description: "Marco Bacci, dottore in Ingegneria gestionale. Formazione, consule
       competenze e conoscenze che rimangano tuoi nel tempo.
     </p>
     <p><strong>Perché la tecnologia dovrebbe restituirci tempo, autonomia e libertà. Non sottrarceli.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap wrap-narrow prose">
 
     <h2>Formazione e certificazioni</h2>
     <ul>
@@ -114,21 +138,16 @@ description: "Marco Bacci, dottore in Ingegneria gestionale. Formazione, consule
 </section>
 
 <section class="section section-dark chiusura">
-  <div class="wrap split">
-    <h2 style="color:var(--ivory)">Raccontami il tuo caso</h2>
-    <div>
-      <p class="lead">
-      Venti minuti di call gratuita, oppure un'email se preferisci scrivere.
-    </p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="{{ '/prenota/' | relative_url }}">Prenota una call</a>
-        <a class="btn btn-secondario" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
-        <a class="btn btn-outline" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-      </div>
-      <p style="margin:2.2rem 0 1rem;color:var(--on-deep-2);font-size:0.95rem">Oppure seguimi qui:</p>
-      <div class="chiusura-social">
-        {% include social.html %}
-      </div>
+  <div class="wrap storia-chiusa">
+    <h2 class="storia-frase" style="color:var(--ivory)">La tecnologia delle grandi aziende.<br>Al servizio di chi fa impresa ogni giorno.</h2>
+    <p class="lead">Formazione, consulenza e intelligenza artificiale.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary btn-grande" href="{{ '/prenota/' | relative_url }}">Conosciamoci</a>
+      <a class="btn btn-secondario" href="{{ '/prenota/#scrivimi' | relative_url }}">Scrivimi</a>
+    </div>
+    <p style="margin:2.2rem 0 1rem;color:var(--on-deep-2);font-size:0.95rem">Oppure seguimi qui:</p>
+    <div class="chiusura-social">
+      {% include social.html %}
     </div>
   </div>
 </section>
