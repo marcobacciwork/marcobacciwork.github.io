@@ -254,3 +254,4 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .set-scheda h3 { margin: 0 0 0.25rem; }
 .set-scheda .chi { color: var(--text-2); margin: 0 0 0.5rem; }
 .set-invito { color: var(--text-3); margin: 0.5rem 0 0; }
+.calc-avviso { color: var(--text-3); font-size: 0.9em; margin: 0.5rem 0 0; }

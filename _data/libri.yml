@@ -54,7 +54,18 @@
   descrizione: >-
     L'uso di tutti i giorni: come fare le richieste, come ottenere risposte affidabili
     e come accorgersi quando non lo sono. Guida non ufficiale.
+  frase_corso: "Il corso segue il libro: lo stesso metodo, provato insieme sui casi del tuo lavoro."
   corso:
-    titolo: ""
+    titolo: "Usare l'AI in modo intelligente"
+    formato: "Mezza giornata, in sede oppure online"
+    per_chi: "Imprese e studi professionali"
+    descrizione: >-
+      Mezza giornata con il tuo team per usare bene l'assistente AI che avete già.
+      Poca teoria e tanti esercizi su richieste vere.
+    punti:
+      - "Come fare le richieste per avere risposte utili"
+      - "Come capire se una risposta è affidabile"
+      - "Cosa si può caricare e cosa no"
+    nota: "Si può proseguire con tre mezze giornate sui casi del tuo lavoro."
 
 # Il quarto libro è in revisione (titolo non confermato): si aggiunge qui quando è deciso.

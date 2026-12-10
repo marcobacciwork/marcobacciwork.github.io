@@ -8,8 +8,8 @@
         <h3>{{ l.titolo }}</h3>
         {% if l.sottotitolo != "" %}<p class="lc-libro-sotto">{{ l.sottotitolo }}</p>{% endif %}
         {% if l.corso.titolo != "" %}<p class="lc-libro-corso">Corso collegato: {{ l.corso.titolo }}</p>{% endif %}
-        {% if l.pagina != "" %}<span class="link-arrow">Libro e corso</span>
-        {% elsif l.amazon == "" %}<span class="badge">In preparazione</span>{% endif %}
+        {% if l.amazon == "" %}<span class="badge">In preparazione</span>{% endif %}
+        {% if l.pagina != "" %}<span class="link-arrow">Libro e corso</span>{% endif %}
       </div>
     {% if l.pagina != "" %}</a>{% else %}</div>{% endif %}
   </li>

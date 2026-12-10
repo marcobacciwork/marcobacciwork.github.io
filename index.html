@@ -14,7 +14,7 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
     </p>
     <div class="lc-azioni">
       <a class="btn btn-primary btn-grande" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
-      <a class="link-arrow link-giu" href="#libri">Guarda libri e corsi</a>
+      <a class="link-arrow link-giu" href="#esempi">Guarda cosa cambia nel tuo lavoro</a>
     </div>
     <p class="hero-meta">
       <span>Marco Bacci, Dott. in Ingegneria Gestionale</span>
@@ -23,24 +23,13 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
   </div>
 </section>
 
-<!-- ============ LIBRI E CORSI (dati in _data/libri.yml) ============ -->
-<section class="section" id="libri">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Libri e corsi</p>
-      <h2>A ogni libro il suo corso</h2>
-    </div>
-    {% include libri-griglia.html %}
-  </div>
-</section>
-
 <!-- ============ PRIMA E DOPO (dati in _data/prima-dopo.yml) ============ -->
 <section class="section section-warm" id="esempi">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Prima e dopo</p>
-      <h2>Cosa cambia nel tuo lavoro</h2>
-      <p class="lead">Scegli il tuo mestiere e confronta come si fa oggi con come si fa dopo.</p>
+      <h2>Cosa cambia nel tuo lavoro con l'intelligenza artificiale</h2>
+      <p class="lead">Scegli il tuo settore e confronta come si fa oggi con come si fa dopo che ho impostato l'AI sul tuo lavoro.</p>
     </div>
     {% include prima-dopo.html %}
   </div>
@@ -51,8 +40,9 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Calcolatore</p>
-      <h2>Quante ore puoi recuperare</h2>
+      <h2>Quante ore puoi recuperare grazie all'intelligenza artificiale*</h2>
       <p class="lead">Sposta i cursori sui numeri della tua settimana.</p>
+      <p class="calc-avviso">* Stima indicativa: non è una promessa di risultato.</p>
     </div>
     {% include calcolatore.html %}
   </div>
@@ -67,12 +57,22 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
     </div>
 
     <ul class="lc-righe" role="list">
-      <li><a href="{{ '/formazione/' | relative_url }}"><strong>Formazione</strong><span>Workshop AI Act, formazione su misura per il team, interventi a convegni</span></a></li>
-      <li><a href="{{ '/servizi/#consulenza' | relative_url }}"><strong>Consulenza</strong><span>Capire dove usare l'AI nel tuo lavoro e con quali strumenti</span></a></li>
+      <li><a href="{{ '/formazione/' | relative_url }}"><strong>Formazione e convegni</strong><span>Workshop AI Act, corsi per il tuo team, interventi a convegni e associazioni</span></a></li>
+      <li><a href="{{ '/servizi/#consulenza' | relative_url }}"><strong>Consulenza e audit</strong><span>Vengo da te: guardiamo dove usare l'AI nel tuo lavoro e con quali strumenti</span></a></li>
       <li><a href="{{ '/automazioni/' | relative_url }}"><strong>Automazioni</strong><span>I passaggi ripetitivi tra un programma e l'altro, fatti in automatico</span></a></li>
       <li><a href="{{ '/servizi/#agenti' | relative_url }}"><strong>Agenti AI</strong><span>Assistenti che lavorano sui tuoi documenti e programmi</span></a></li>
-      <li><a href="{{ '/servizi/#continuita' | relative_url }}"><strong>AI e continuità</strong><span>Preparare l'attività a guasti, truffe digitali e servizi che si fermano</span></a></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============ LIBRI E CORSI (dati in _data/libri.yml) ============ -->
+<section class="section" id="libri">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Libri</p>
+      <h2>I miei libri, in preparazione</h2>
+    </div>
+    {% include libri-griglia.html %}
   </div>
 </section>
 

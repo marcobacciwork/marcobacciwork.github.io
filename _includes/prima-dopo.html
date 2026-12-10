@@ -2,7 +2,7 @@
    Su computer i due lati stanno affiancati; su telefono un interruttore ne mostra uno alla volta.
    Senza JavaScript si vedono tutti gli esempi, uno sotto l'altro. {% endcomment -%}
 <div class="pd" id="prima-dopo">
-  <div class="pd-mestieri" role="group" aria-label="Scegli il tuo mestiere">
+  <div class="pd-mestieri" role="group" aria-label="Scegli il tuo settore">
     {% for m in site.data.prima-dopo %}
     <button class="pd-mestiere" type="button" data-mestiere="{{ m.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ m.nome }}</button>
     {% endfor %}

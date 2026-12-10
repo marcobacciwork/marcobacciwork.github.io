@@ -12,10 +12,10 @@
     {% endfor %}
   </div>
   <div class="calc-esito" aria-live="polite">
-    <div class="calc-numero"><span>Ore al mese</span><strong id="calc-mese">0</strong></div>
-    <div class="calc-numero"><span>Ore all'anno</span><strong id="calc-anno">0</strong></div>
+    <div class="calc-numero"><span>Ore al mese*</span><strong id="calc-mese">0</strong></div>
+    <div class="calc-numero"><span>Ore all'anno*</span><strong id="calc-anno">0</strong></div>
     <p class="calc-nota">
-      Stima indicativa. Conto
+      * Stima indicativa, non una promessa di risultato. Conto
       {% for v in site.data.calcolatore.voci %}{{ v.minuti }} minuti per {% if v.id == 'email' %}ogni email{% elsif v.id == 'preventivi' %}ogni preventivo{% else %}ogni documento{% endif %}{% if forloop.last %}{% elsif forloop.rindex == 2 %} e {% else %}, {% endif %}{% endfor %},
       già tolto il tempo per rileggere. Il risultato vero dipende dal tuo lavoro: lo vediamo insieme.
     </p>
