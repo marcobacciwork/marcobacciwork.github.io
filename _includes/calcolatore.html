@@ -16,8 +16,10 @@
     <div class="calc-numero"><span>Ore all'anno*</span><strong id="calc-anno">0</strong></div>
     <p class="calc-nota">
       * Stima indicativa, non una promessa di risultato. Conto
-      {% for v in site.data.calcolatore.voci %}{{ v.minuti }} minuti per {% if v.id == 'email' %}ogni email{% elsif v.id == 'preventivi' %}ogni preventivo{% else %}ogni documento{% endif %}{% if forloop.last %}{% elsif forloop.rindex == 2 %} e {% else %}, {% endif %}{% endfor %},
-      già tolto il tempo per rileggere. Il risultato vero dipende dal tuo lavoro: lo vediamo insieme.
+      {% for v in site.data.calcolatore.voci %}{{ v.minuti }} minuti per {% if v.id == 'email' %}ogni email{% elsif v.id == 'preventivi' %}ogni preventivo{% else %}ogni documento{% endif %}{% if forloop.last %}{% elsif forloop.rindex == 2 %} e {% else %}, {% endif %}{% endfor %}:
+      circa il 40% in meno del tempo a mano, il risparmio misurato su compiti di scrittura in
+      <a href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">uno studio pubblicato su Science nel 2023</a>.
+      Il risultato vero dipende dal tuo lavoro.
     </p>
     <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
   </div>

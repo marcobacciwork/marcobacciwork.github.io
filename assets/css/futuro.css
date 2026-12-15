@@ -8,16 +8,18 @@
 :root {
   color-scheme: dark;
 
-  --bg:          #0B1120;
-  --bg-alt:      #0F172A;
-  --surface:     #131C31;
+  /* Solo colori del brand: blu notte #0F172A (--deep) con le sue due tinte,
+     blu elettrico #3355FF (--accent) e blu chiaro #7C95FF (--accent-lift). */
+  --bg:          var(--deep);
+  --bg-alt:      var(--deep-2);
+  --surface:     var(--deep-2);
 
-  --text:        #EDF1F7;
-  --text-2:      #A6B1C5;
-  --text-3:      #7F8AA0;
+  --text:        var(--on-deep);
+  --text-2:      var(--on-deep-2);
+  --text-3:      #8A94A6;
 
   --accent-soft: rgba(51, 85, 255, 0.16);
-  --accent-testo: #8FA3FF;            /* blu leggibile come testo su fondo scuro */
+  --accent-testo: var(--accent-lift);            /* blu leggibile come testo su fondo scuro */
 
   --line:        rgba(237, 241, 247, 0.10);
   --line-strong: rgba(237, 241, 247, 0.18);
@@ -26,6 +28,9 @@
   --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 26px 54px -26px rgba(0, 0, 0, 0.8);
   --bagliore:    0 0 0 1px rgba(124, 149, 255, 0.28), 0 10px 30px -10px rgba(51, 85, 255, 0.75);
 }
+
+/* Nelle fasce alterne i riquadri tornano al blu notte, così si staccano dal fondo */
+.section-warm { --surface: var(--deep); }
 
 /* --- Etichette sopra i titoli: carattere da terminale, in una pastiglia --- */
 .eyebrow {
@@ -59,7 +64,7 @@
   border-color: var(--accent-lift);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), var(--bagliore);
 }
-.btn-primary:hover { background: #4664FF; }
+.btn-primary:hover { background: var(--accent-deep); }
 .btn-outline, .btn-secondario { background: transparent; }
 .btn-outline:hover, .btn-secondario:hover { background: rgba(237, 241, 247, 0.07); }
 .lc-hero .btn-secondario { background: transparent; color: var(--on-deep); border-color: rgba(237, 241, 247, 0.28); }
@@ -87,7 +92,7 @@ a.lc-libro:hover, a.card:hover, .card-hover:hover {
 
 /* --- Copertine disegnate: si devono staccare dal fondo scuro --- */
 .cop {
-  background: linear-gradient(160deg, #24345F, #131C31 65%);
+  background: linear-gradient(160deg, var(--deep-line), var(--deep-2) 65%);
   outline: 1px solid rgba(237, 241, 247, 0.14);
   outline-offset: -1px;
 }
@@ -259,13 +264,20 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 /* ------------------------------------------------------------
    Chi sono: tre blocchi numerati con la foto accanto
    ------------------------------------------------------------ */
-.storia-blocco { display: grid; gap: 1.75rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.storia-foto { aspect-ratio: 4 / 3; border: 1px dashed var(--text-3); border-radius: var(--radius); background: var(--bg-alt); display: grid; place-items: center; padding: 1rem; text-align: center; }
-.storia-foto span { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
-.storia-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+.storia-blocco { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.storia-testa h2 { margin: 0; }
 .storia-frase { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 1rem; }
 @media (min-width: 860px) {
   .storia-blocco { grid-template-columns: 360px minmax(0, 1fr); gap: 3rem; }
-  .storia-foto { position: sticky; top: 6rem; }
+  .storia-testa { position: sticky; top: 6rem; }
 }
-.storia-foto-piena { border: 0; padding: 0; aspect-ratio: 4 / 5; overflow: hidden; }
+
+/* Scheda di un evento (al posto di una foto) */
+.evento { margin-top: 1.75rem; padding: 1.2rem 1.25rem 1.3rem; border: 1px solid rgba(124, 149, 255, 0.45); border-radius: var(--radius); background: rgba(51, 85, 255, 0.09); }
+.evento-etichetta { margin: 0 0 0.5rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-testo); }
+.evento h3 { margin: 0 0 0.9rem; font-size: var(--t-item); }
+.evento dl { margin: 0 0 1rem; display: grid; gap: 0.55rem; }
+.evento dl div { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 0.6rem; }
+.evento dt { font-family: var(--mono); font-size: 0.74rem; line-height: 1.9; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
+.evento dd { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text); }
+.evento .link-arrow { font-size: 0.93rem; }
