@@ -267,8 +267,9 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .storia-blocco { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .storia-testa h2 { margin: 0; }
 .storia-frase { font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.15; margin: 0 0 1rem; }
-@media (min-width: 860px) {
-  .storia-blocco { grid-template-columns: 360px minmax(0, 1fr); gap: 3rem; }
+@media (min-width: 920px) {
+  /* stesse due colonne di .split: titolo nel primo terzo, testo sull'asse del contenuto */
+  .storia-blocco { grid-template-columns: var(--col-label) var(--col-body); gap: 1.5rem var(--gap); }
   .storia-testa { position: sticky; top: 6rem; }
 }
 
@@ -281,3 +282,26 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .evento dt { font-family: var(--mono); font-size: 0.74rem; line-height: 1.9; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-3); }
 .evento dd { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text); }
 .evento .link-arrow { font-size: 0.93rem; }
+
+/* ==========================================================================
+   Spazi (15/12/2026). Con il fondo tutto scuro le fasce non si distinguono più
+   per colore, quindi gli spazi sopra e sotto si sommavano: qui sono ridotti.
+   ========================================================================== */
+:root { --section: clamp(2.75rem, 5vw, 4.25rem); }
+.section-tight { padding-block: clamp(2.25rem, 4vw, 3.25rem); }
+.section-head { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.site-footer { padding-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+/* Due fasce dello stesso colore una dopo l'altra: lo spazio in mezzo si conta una volta sola */
+.section:not(.section-warm):not(.section-dark) + .section:not(.section-warm):not(.section-dark),
+.section-warm + .section-warm { padding-top: 0; }
+.section-warm + .section-warm { border-top: 0; }
+
+/* Striscia con una domanda e un pulsante, allineata al bordo sinistro come tutto il resto */
+.striscia { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.striscia .lead { margin: 0; }
+
+/* Riquadro newsletter: con il fondo scuro il suo bordo non si vedeva e il testo sembrava rientrato */
+.optin { background: var(--deep-2); border: 1px solid var(--line-strong); padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+.section-warm .optin { background: var(--deep); }
+.prose > :first-child { margin-top: 0; }
