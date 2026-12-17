@@ -310,3 +310,6 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .hero-home .lead + .lead { margin-top: 1rem; }
 .hero-fonti { margin-top: 1.5rem; font-size: 0.82rem; color: var(--on-deep-2); }
 .hero-fonti a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Home: frase sul metodo sotto il blocco Prima | Dopo */
+.pd-metodo { margin-top: 1.75rem; max-width: 46rem; }

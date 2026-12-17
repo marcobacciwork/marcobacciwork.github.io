@@ -33,7 +33,7 @@
 
 - id: ai-subito
   titolo: "AI Subito"
-  sottotitolo: "Cosa fa oggi l'intelligenza artificiale e come sfruttarla"
+  sottotitolo: "L'intelligenza artificiale spiegata semplice: cosa fa, quale scegliere, da dove cominciare"
   stato: "in preparazione"
   amazon: ""
   pagina: ""
@@ -46,7 +46,7 @@
 
 - id: usare-claude
   titolo: "Usare Claude"
-  sottotitolo: ""   # provvisorio nel foglio: da aggiungere quando è confermato
+  sottotitolo: "Il manuale pratico non ufficiale, con esercizi: dalla prima domanda al lavoro di ogni giorno"
   stato: "in preparazione"
   amazon: ""
   pagina: ""
