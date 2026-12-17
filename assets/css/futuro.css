@@ -305,3 +305,8 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .optin { background: var(--deep-2); border: 1px solid var(--line-strong); padding: clamp(1.5rem, 3.5vw, 2.5rem); }
 .section-warm .optin { background: var(--deep); }
 .prose > :first-child { margin-top: 0; }
+
+/* Home: fonti dei dati citati in apertura */
+.hero-home .lead + .lead { margin-top: 1rem; }
+.hero-fonti { margin-top: 1.5rem; font-size: 0.82rem; color: var(--on-deep-2); }
+.hero-fonti a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
