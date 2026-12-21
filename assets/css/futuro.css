@@ -310,3 +310,13 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .richiesta-pila { display: grid; gap: 1rem; }
 .listino .nota a { color: var(--accent-lift); text-underline-offset: 0.18em; white-space: nowrap; }
 .richiesta-due { align-items: start; }
+
+/* Modulo a passi della pagina «App su misura» */
+.passo[hidden], .passo-conta[hidden], .passo-tasti [hidden] { display: none; }
+.passo-conta { margin: 0; padding: 1rem clamp(1.25rem, 3vw, 1.75rem); border-bottom: 1px solid var(--line); font-family: var(--mono, monospace); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-lift); }
+.passo-tasti { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.richiesta-passi .richiesta-invio { grid-template-columns: 1fr; row-gap: 1rem; }
+.richiesta-opzioni.richiesta-opzioni-una { grid-template-columns: 1fr; }
+.richiesta-opzioni-una label { align-items: flex-start; }
+.richiesta-opzioni-una span { font-weight: 400; line-height: 1.5; }
+.richiesta-opzioni-una strong { display: block; }

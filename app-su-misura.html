@@ -1,0 +1,326 @@
+---
+layout: default
+title: "App su misura"
+nav: prezzi
+permalink: /app-su-misura/
+description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un preventivo scritto entro 2 giorni lavorativi."
+---
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow">App su misura</p>
+    <h1>Un'app fatta <em>sul tuo lavoro</em></h1>
+    <p class="lead">Cinque passi, tre minuti. Rispondi con parole tue: se una domanda non ti è chiara, scegli «Non lo so» e ci penso io. Ti mando un preventivo scritto entro 2 giorni lavorativi.</p>
+  </div>
+</section>
+
+<section class="section-tight scrivimi" id="modulo">
+  <div class="wrap split">
+    <div class="scrivimi-intro">
+      <h2>Raccontami cosa ti serve</h2>
+      <p>Più mi dici, più il preventivo è preciso. Il preventivo lo controllo e lo firmo io, e non ti impegna a niente.</p>
+    </div>
+
+    <div>
+      {% comment %}
+        Usa lo stesso Google Modulo "Richieste dal sito" della pagina Contatti (_config.yml → modulo_richieste).
+        Non servono campi nuovi nel Google Modulo: le risposte finiscono tutte nel campo "descrizione",
+        una per riga, e la voce "bisogno" è sempre "Strumento su misura".
+        Senza JavaScript i passi si vedono tutti insieme, uno sotto l'altro.
+      {% endcomment %}
+      <form class="richiesta richiesta-passi" id="richiesta-app" action="{{ site.modulo_richieste.url }}" method="POST" novalidate>
+        <input type="text" name="sito_web" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <p class="passo-conta" id="passo-conta" aria-live="polite" hidden></p>
+
+        <div class="passo" data-titolo="Il tuo lavoro">
+          <div class="richiesta-gruppo richiesta-pila">
+            <label class="richiesta-campo">Che lavoro fai? *
+              <input type="text" name="mestiere" required maxlength="120" placeholder="Per esempio: idraulico, falegname, hotel con 20 camere">
+            </label>
+          </div>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>In quanti lavorate?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="persone" value="Solo io"> <span>Solo io</span></label>
+            <label><input type="radio" name="persone" value="Da 2 a 5"> <span>Da 2 a 5</span></label>
+            <label><input type="radio" name="persone" value="Da 6 a 20"> <span>Da 6 a 20</span></label>
+            <label><input type="radio" name="persone" value="Più di 20"> <span>Più di 20</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="passo" data-titolo="Cosa deve fare">
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Cosa dovrebbe fare l'app? Puoi sceglierne più di una</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="checkbox" name="funzioni" value="Fare preventivi"> <span>Fare preventivi</span></label>
+            <label><input type="checkbox" name="funzioni" value="Gestire appuntamenti e calendario"> <span>Gestire appuntamenti e calendario</span></label>
+            <label><input type="checkbox" name="funzioni" value="Tenere in ordine clienti e lavori"> <span>Tenere in ordine clienti e lavori</span></label>
+            <label><input type="checkbox" name="funzioni" value="Seguire materiali e magazzino"> <span>Seguire materiali e magazzino</span></label>
+            <label><input type="checkbox" name="funzioni" value="Raccogliere foto e documenti dei lavori"> <span>Raccogliere foto e documenti dei lavori</span></label>
+            <label><input type="checkbox" name="funzioni" value="Rispondere a clienti e richieste"> <span>Rispondere a clienti e richieste</span></label>
+            <label><input type="checkbox" name="funzioni" value="Tenere d'occhio fatture e pagamenti"> <span>Tenere d'occhio fatture e pagamenti</span></label>
+            <label><input type="checkbox" name="funzioni" value="Altro"> <span>Altro</span></label>
+            </div>
+          </fieldset>
+          <div class="richiesta-gruppo richiesta-pila">
+            <label class="richiesta-campo">Raccontalo con parole tue *
+              <textarea name="cosa" rows="4" required maxlength="1000" placeholder="Per esempio: voglio fare il preventivo dal telefono mentre sono dal cliente, senza riscriverlo la sera"></textarea>
+            </label>
+          </div>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Oggi come lo fai?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="oggi" value="A mano, su carta"> <span>A mano, su carta</span></label>
+            <label><input type="radio" name="oggi" value="Con Excel o un foglio simile"> <span>Con Excel o un foglio simile</span></label>
+            <label><input type="radio" name="oggi" value="Con un programma che non mi basta"> <span>Con un programma che non mi basta</span></label>
+            <label><input type="radio" name="oggi" value="Non lo faccio ancora"> <span>Non lo faccio ancora</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="passo" data-titolo="Come la useresti">
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Chi la userebbe?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="chi" value="Solo io"> <span>Solo io</span></label>
+            <label><input type="radio" name="chi" value="Io e chi lavora con me"> <span>Io e chi lavora con me</span></label>
+            <label><input type="radio" name="chi" value="Anche i miei clienti"> <span>Anche i miei clienti</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Da dove?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="dove" value="Dal telefono"> <span>Dal telefono</span></label>
+            <label><input type="radio" name="dove" value="Dal computer"> <span>Dal computer</span></label>
+            <label><input type="radio" name="dove" value="Da tutti e due"> <span>Da tutti e due</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Ti capita di lavorare dove internet non prende?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="rete" value="Sì, capita"> <span>Sì, capita</span></label>
+            <label><input type="radio" name="rete" value="No, ho sempre la rete"> <span>No, ho sempre la rete</span></label>
+            <label><input type="radio" name="rete" value="Non lo so"> <span>Non lo so</span></label>
+            </div>
+          </fieldset>
+          <div class="richiesta-gruppo richiesta-pila">
+            <label class="richiesta-campo">Usi già programmi con cui l'app dovrebbe scambiare dati?
+              <input type="text" name="programmi" maxlength="200" placeholder="Per esempio: il programma delle fatture, Excel, Google Calendar, WhatsApp">
+            </label>
+          </div>
+        </div>
+
+        <div class="passo" data-titolo="I dati">
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Che cosa ci finirebbe dentro? Puoi sceglierne più di una</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="checkbox" name="dati" value="Nomi e contatti dei clienti"> <span>Nomi e contatti dei clienti</span></label>
+            <label><input type="checkbox" name="dati" value="Prezzi, preventivi e fatture"> <span>Prezzi, preventivi e fatture</span></label>
+            <label><input type="checkbox" name="dati" value="Foto e documenti dei lavori"> <span>Foto e documenti dei lavori</span></label>
+            <label><input type="checkbox" name="dati" value="Dati di salute o molto riservati"> <span>Dati di salute o molto riservati</span></label>
+            <label><input type="checkbox" name="dati" value="Solo dati miei"> <span>Solo dati miei</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Dove preferisci tenere i dati?</legend>
+            <div class="richiesta-opzioni richiesta-opzioni-una">
+              <label><input type="radio" name="sede" value="Da me, in sede"> <span><strong>Da me, su un computer in sede.</strong> I dati non escono dall'ufficio. Da fuori si usa meno comodamente.</span></label>
+              <label><input type="radio" name="sede" value="Online"> <span><strong>Online.</strong> La usi da ovunque, anche dal telefono. I dati stanno su un servizio in Europa intestato a te, con un piccolo costo mensile.</span></label>
+              <label><input type="radio" name="sede" value="Non lo so, consigliami tu"> <span><strong>Non lo so, consigliami tu.</strong> Te lo scrivo nel preventivo, con i pro e i contro.</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="passo" data-titolo="Tempi e contatti">
+          <div class="richiesta-gruppo richiesta-pila">
+            <label class="richiesta-campo">Entro quando ti serve?
+              <input type="text" name="quando" maxlength="80" placeholder="Per esempio: entro marzo">
+            </label>
+          </div>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Hai già in mente una cifra? Mi aiuta a proporti la soluzione giusta</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="budget" value="Fino a 1.000 €"> <span>Fino a 1.000 €</span></label>
+            <label><input type="radio" name="budget" value="Da 1.000 a 3.000 €"> <span>Da 1.000 a 3.000 €</span></label>
+            <label><input type="radio" name="budget" value="Da 3.000 a 6.000 €"> <span>Da 3.000 a 6.000 €</span></label>
+            <label><input type="radio" name="budget" value="Oltre 6.000 €"> <span>Oltre 6.000 €</span></label>
+            <label><input type="radio" name="budget" value="Non lo so ancora"> <span>Non lo so ancora</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>E dopo la consegna?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="dopo" value="La seguo da solo, con le tue istruzioni"> <span>La seguo da solo, con le tue istruzioni</span></label>
+            <label><input type="radio" name="dopo" value="Vorrei assistenza e aggiornamenti"> <span>Vorrei assistenza e aggiornamenti</span></label>
+            <label><input type="radio" name="dopo" value="Non lo so ancora"> <span>Non lo so ancora</span></label>
+            </div>
+          </fieldset>
+          <div class="richiesta-gruppo richiesta-due">
+            <label class="richiesta-campo">Nome e cognome *
+              <input type="text" name="nome" required maxlength="120" autocomplete="name">
+            </label>
+            <label class="richiesta-campo">Nome dell'attività
+              <input type="text" name="azienda" maxlength="120" autocomplete="organization">
+            </label>
+            <label class="richiesta-campo">Email *
+              <input type="email" name="email" required maxlength="160" autocomplete="email">
+            </label>
+            <label class="richiesta-campo">Telefono
+              <input type="tel" name="telefono" maxlength="25" autocomplete="tel" inputmode="tel" pattern="[0-9+ ()./-]*" aria-describedby="telefono-app-aiuto">
+              <span class="richiesta-aiuto" id="telefono-app-aiuto">Se preferisci che ti chiami.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="richiesta-invio">
+          <p class="richiesta-errore" id="richiesta-app-errore" role="alert" hidden></p>
+          <div class="passo-tasti">
+            <button class="btn btn-outline" type="button" id="passo-indietro" hidden>Indietro</button>
+            <button class="btn btn-primary btn-grande" type="button" id="passo-avanti" hidden>Avanti</button>
+            <button class="btn btn-primary btn-grande" type="submit" id="passo-invia">Chiedi il preventivo</button>
+          </div>
+          <p class="richiesta-nota">
+            Uso questi dati solo per prepararti il preventivo. Dettagli nella
+            <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.
+          </p>
+        </div>
+      </form>
+
+      <div class="richiesta-ok" id="richiesta-app-ok" hidden tabindex="-1">
+        <p class="richiesta-ok-titolo">Grazie, ho ricevuto la tua richiesta.</p>
+        <p>Ti arriverà un'email di conferma. Il preventivo scritto te lo mando io entro 2 giorni lavorativi.</p>
+      </div>
+
+      <script>
+        (function () {
+          var f = document.getElementById('richiesta-app');
+          if (!f) return;
+          var err = document.getElementById('richiesta-app-errore');
+          var ok = document.getElementById('richiesta-app-ok');
+          var passi = Array.prototype.slice.call(f.querySelectorAll('.passo'));
+          var conta = document.getElementById('passo-conta');
+          var avanti = document.getElementById('passo-avanti');
+          var indietro = document.getElementById('passo-indietro');
+          var invia = document.getElementById('passo-invia');
+          var qui = 0;
+
+          function telefonoValido() {
+            var v = f.telefono.value.trim();
+            if (!v) return true;
+            return /^[0-9+ ()./-]+$/.test(v) && v.replace(/\D/g, '').length >= 6;
+          }
+          function mostra(msg, campo) {
+            err.textContent = msg; err.hidden = false;
+            if (campo) { campo.setAttribute('aria-invalid', 'true'); campo.focus(); }
+          }
+          function pulisci() {
+            err.hidden = true;
+            Array.prototype.forEach.call(f.querySelectorAll('[aria-invalid]'), function (c) { c.removeAttribute('aria-invalid'); });
+          }
+          /* Controlli del passo n: restituisce true se si può andare avanti */
+          function controlla(n) {
+            pulisci();
+            if (n === 0 && !f.mestiere.value.trim()) { mostra('Scrivi che lavoro fai.', f.mestiere); return false; }
+            if (n === 1 && !f.cosa.value.trim()) { mostra('Racconta in due righe cosa dovrebbe fare l\'app.', f.cosa); return false; }
+            if (n === 4) {
+              if (!f.nome.value.trim()) { mostra('Scrivi nome e cognome.', f.nome); return false; }
+              if (!f.email.value.trim() || !f.email.checkValidity()) { mostra('Controlla l\'indirizzo email.', f.email); return false; }
+              if (!telefonoValido()) { mostra('Controlla il numero di telefono: servono almeno 6 cifre, senza lettere.', f.telefono); return false; }
+            }
+            return true;
+          }
+          function vai(n, sposta) {
+            qui = n;
+            passi.forEach(function (p, i) { p.hidden = i !== n; });
+            conta.hidden = false;
+            conta.textContent = 'Passo ' + (n + 1) + ' di ' + passi.length + ' · ' + passi[n].getAttribute('data-titolo');
+            indietro.hidden = n === 0;
+            avanti.hidden = n === passi.length - 1;
+            invia.hidden = n !== passi.length - 1;
+            if (sposta) f.scrollIntoView({ block: 'start' });
+          }
+          vai(0, false);
+          avanti.addEventListener('click', function () { if (controlla(qui)) vai(qui + 1, true); });
+          indietro.addEventListener('click', function () { pulisci(); vai(qui - 1, true); });
+          /* Invio con il tasto Invio dentro un campo: nei passi intermedi vale come "Avanti" */
+          f.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT' && qui < passi.length - 1) { e.preventDefault(); avanti.click(); }
+          });
+          f.telefono.addEventListener('input', function () {
+            var pulito = f.telefono.value.replace(/[^0-9+ ()./-]/g, '');
+            if (pulito !== f.telefono.value) f.telefono.value = pulito;
+          });
+          function una(nome) {
+            var c = f.querySelector('input[name="' + nome + '"]:checked');
+            return c ? c.value : 'non indicato';
+          }
+          function tante(nome) {
+            var v = Array.prototype.map.call(f.querySelectorAll('input[name="' + nome + '"]:checked'), function (c) { return c.value; });
+            return v.length ? v.join(', ') : 'non indicato';
+          }
+          function testo(campo) { return campo.value.trim() || 'non indicato'; }
+
+          f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (f.sito_web.value) return;
+            for (var i = 0; i < passi.length; i++) { if (!controlla(i)) { vai(i, true); controlla(i); return; } }
+            /* Tutte le risposte in un solo testo, una per riga: è quello che arriva nel foglio */
+            var righe = [
+              'APP SU MISURA',
+              'Lavoro: ' + testo(f.mestiere),
+              'In quanti: ' + una('persone'),
+              'Cosa deve fare: ' + tante('funzioni'),
+              'Con parole sue: ' + testo(f.cosa),
+              'Oggi lo fa: ' + una('oggi'),
+              'Chi la usa: ' + una('chi'),
+              'Da dove: ' + una('dove'),
+              'Senza internet: ' + una('rete'),
+              'Programmi da collegare: ' + testo(f.programmi),
+              'Dati dentro: ' + tante('dati'),
+              'Dove tenere i dati: ' + una('sede'),
+              'Entro quando: ' + testo(f.quando),
+              'Cifra in mente: ' + una('budget'),
+              'Dopo la consegna: ' + una('dopo')
+            ];
+            var dati = new URLSearchParams();
+            dati.append('{{ site.modulo_richieste.bisogno }}', 'Strumento su misura');
+            dati.append('{{ site.modulo_richieste.descrizione }}', righe.join('\n'));
+            dati.append('{{ site.modulo_richieste.nome }}', f.nome.value.trim());
+            dati.append('{{ site.modulo_richieste.azienda }}', f.azienda.value.trim());
+            dati.append('{{ site.modulo_richieste.email }}', f.email.value.trim());
+            dati.append('{{ site.modulo_richieste.telefono }}', f.telefono.value.trim());
+            dati.append('{{ site.modulo_richieste.pagina }}', location.pathname);
+            invia.disabled = true; invia.setAttribute('aria-busy', 'true'); invia.textContent = 'Invio in corso…';
+            fetch(f.action, { method: 'POST', mode: 'no-cors', body: dati })
+              .then(function () {
+                f.reset(); f.hidden = true; ok.hidden = false;
+                ok.scrollIntoView({ block: 'center' }); ok.focus({ preventScroll: true });
+              })
+              .catch(function () {
+                invia.disabled = false; invia.removeAttribute('aria-busy'); invia.textContent = 'Chiedi il preventivo';
+                mostra('Invio non riuscito. Riprova, oppure scrivimi a {{ site.author.email }}.');
+              });
+          });
+        })();
+      </script>
+    </div>
+  </div>
+</section>
+
+<section class="section section-warm" id="come-funziona">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Cosa c'è da sapere</p>
+      <h2>Come lavoro su un'app</h2>
+    </div>
+    <div>
+      <ul class="ticks">
+        <li>Parto da una cosa sola, quella che ti prende più tempo. Il resto si aggiunge dopo, se serve</li>
+        <li>L'app e i dati restano a te: account intestati a te, istruzioni scritte, nessun vincolo con me</li>
+        <li>Se scegli di tenerla online, il servizio lo paghi tu direttamente, senza ricarichi</li>
+        <li>Prima di cominciare ti scrivo nel preventivo cosa fa l'app, in quanto tempo e a che prezzo</li>
+      </ul>
+    </div>
+  </div>
+</section>
