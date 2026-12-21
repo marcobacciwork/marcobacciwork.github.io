@@ -305,3 +305,8 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .optin { background: var(--deep-2); border: 1px solid var(--line-strong); padding: clamp(1.5rem, 3.5vw, 2.5rem); }
 .section-warm .optin { background: var(--deep); }
 .prose > :first-child { margin-top: 0; }
+
+/* Modulo «App su misura» (pagina Prezzi): campi uno sotto l'altro nel primo gruppo */
+.richiesta-pila { display: grid; gap: 1rem; }
+.listino .nota a { color: var(--accent-lift); text-underline-offset: 0.18em; white-space: nowrap; }
+.richiesta-due { align-items: start; }

@@ -45,6 +45,12 @@ newsletter_form_url: "https://eeb1df63.sibforms.com/serve/MUIFANal_RyAwzAbeb-qZY
 # Brevo dello strumento è collegato. Accende le frasi relative nella privacy.
 report_email_attivo: false
 
+# Preventivo "App su misura": metti true SOLO quando la bozza del preventivo viene preparata
+# da un servizio di AI. Accende il paragrafo dedicato nella privacy policy.
+# In preventivo_ai_fornitore scrivi nome e paese del fornitore, per esempio "Anthropic, Stati Uniti".
+preventivo_ai_attivo: false
+preventivo_ai_fornitore: ""
+
 # Statistiche di visita senza cookie: lascia "" finché non scegli il servizio.
 # Per attivarle: 1) scrivi qui il nome del servizio (es. "Plausible Analytics");
 # 2) incolla lo script nel segnaposto in _layouts/default.html;

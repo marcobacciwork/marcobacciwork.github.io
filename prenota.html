@@ -140,7 +140,7 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
               })
               .catch(function () {
                 btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Invia la richiesta';
-                mostra('Invio non riuscito. Riprovi, oppure mi scriva a {{ site.author.email }}.');
+                mostra('Invio non riuscito. Riprova, oppure scrivimi a {{ site.author.email }}.');
               });
           });
         })();

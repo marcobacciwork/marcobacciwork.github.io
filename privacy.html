@@ -68,6 +68,35 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
       Dal mio account Google ti arriva un'email automatica di conferma, con il riepilogo di quanto hai scritto. Non li uso per la newsletter né per mandarti messaggi promozionali.
     </p>
 
+    <h3>Modulo «App su misura» nella pagina Prezzi</h3>
+    <p>
+      Se chiedi il preventivo per un'app su misura fornisci nome ed email, il lavoro che fai
+      e una descrizione di cosa ti serve. Se vuoi puoi aggiungere il nome dell'attività, il telefono,
+      come lavori oggi, quante persone userebbero l'app e per quando ti serve.
+      Uso questi dati solo per prepararti il preventivo e per risponderti.
+      La base giuridica è la tua richiesta: tratto i dati per rispondere a una domanda
+      che mi fai prima di un eventuale incarico. Nome, email, lavoro e descrizione sono necessari:
+      senza non posso preparare il preventivo.
+    </p>
+    <p>
+      I dati seguono la stessa strada del modulo «Scrivimi»: arrivano a Google Moduli
+      e al foglio di calcolo Google collegato, a cui ho accesso solo io, e ricevi un'email automatica di conferma.
+      Nella descrizione non servono dati di altre persone, come nomi di clienti o dipendenti: meglio non metterli.
+    </p>
+    {% if site.preventivo_ai_attivo %}
+    {% comment %}
+      Nota per Marco (non pubblicata): questo paragrafo compare solo con preventivo_ai_attivo: true
+      in _config.yml. Va acceso lo stesso giorno in cui parte il flusso che prepara la bozza con l'AI,
+      dopo aver scritto il fornitore in preventivo_ai_fornitore e averlo aggiunto all'elenco in "A chi arrivano i dati".
+    {% endcomment %}
+    <p>
+      Per preparare la prima bozza del preventivo uso un servizio di intelligenza artificiale ({{ site.preventivo_ai_fornitore }}),
+      che legge il lavoro che fai e la descrizione di cosa ti serve, tramite il servizio di automazione Make.com.
+      Il fornitore tratta questi dati per mio conto e non li usa per addestrare i propri modelli.
+      La bozza la leggo, la correggo e la firmo io prima di mandartela: nessun preventivo parte in automatico.
+    </p>
+    {% endif %}
+
     <h3>Contatto via email, telefono o WhatsApp</h3>
     <p>
       Se mi scrivi o mi chiami, conservo il messaggio e il tuo recapito per il tempo
@@ -149,7 +178,7 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
 
     <h2>A chi arrivano i dati</h2>
     <p>
-      I fornitori citati sopra (GitHub, Cal.com, Google, Make.com, OVHcloud, Brevo{% if site.statistiche and site.statistiche != "" %}, {{ site.statistiche }}{% endif %})
+      I fornitori citati sopra (GitHub, Cal.com, Google, Make.com, OVHcloud, Brevo{% if site.preventivo_ai_attivo %}, {{ site.preventivo_ai_fornitore }}{% endif %}{% if site.statistiche and site.statistiche != "" %}, {{ site.statistiche }}{% endif %})
       trattano i dati per mio conto, come responsabili del trattamento, e solo per i servizi indicati.
       WhatsApp fa eccezione: come scritto sopra, tratta i dati dei messaggi come titolare autonomo.
       I tuoi dati non vengono venduti né ceduti ad altri.
@@ -164,13 +193,14 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
     <p>
       I caratteri tipografici e i fogli di stile sono ospitati direttamente sul sito.
       Aprendo le pagine il tuo browser contatta solo il server che ospita il sito,
-      salvo quando apri il calendario di prenotazione, invii il modulo «Scrivimi» o usi il modulo di iscrizione alla newsletter{% if site.statistiche and site.statistiche != "" %},
+      salvo quando apri il calendario di prenotazione, invii il modulo «Scrivimi» o il modulo «App su misura», o usi il modulo di iscrizione alla newsletter{% if site.statistiche and site.statistiche != "" %},
       e il servizio di statistiche indicato sopra{% endif %}.
     </p>
 
     <h2>Decisioni automatiche</h2>
     <p>
       Non prendo decisioni basate solo su trattamenti automatici e non creo profili dei visitatori.
+      Anche i preventivi li controllo e li firmo io, uno per uno.
     </p>
 
     <h2>Per quanto tempo conservo i dati</h2>
@@ -196,7 +226,7 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
     </p>
 
     <h2>Aggiornamenti</h2>
-    <p>Ultimo aggiornamento: 27 novembre 2026. Le modifiche vengono pubblicate su questa pagina.</p>
+    <p>Ultimo aggiornamento: 21 dicembre 2026. Le modifiche vengono pubblicate su questa pagina.</p>
 
   </div>
 </section>
