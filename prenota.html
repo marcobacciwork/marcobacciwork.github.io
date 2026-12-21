@@ -44,9 +44,18 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
             <label><input type="checkbox" name="bisogno" value="Automazioni"> <span>Automazioni</span></label>
             <label><input type="checkbox" name="bisogno" value="Setup degli account AI"> <span>Setup degli account AI</span></label>
             <label><input type="checkbox" name="bisogno" value="Affiancamento"> <span>Affiancamento</span></label>
-            <label><input type="checkbox" name="bisogno" value="Strumento su misura"> <span>Strumento su misura</span></label>
+            <label><input type="checkbox" name="bisogno" value="Strumento su misura" id="bisogno-app"> <span>App su misura</span></label>
             <label><input type="checkbox" name="bisogno" value="Altro"> <span>Altro</span></label>
           </div>
+          {% comment %}
+            La voce si vede come "App su misura" ma il valore inviato resta "Strumento su misura",
+            perché è quello che il Google Modulo accetta. Quando viene scelta compare l'invito al modulo dedicato.
+          {% endcomment %}
+          <p class="richiesta-rimando" id="rimando-app" hidden>
+            Per un'app su misura c'è un modulo fatto apposta, con le domande che mi servono per il preventivo.
+            <a class="btn btn-primary" href="{{ '/app-su-misura/' | relative_url }}">Apri il modulo dell'app</a>
+            <span>Se preferisci, puoi anche continuare qui.</span>
+          </p>
         </fieldset>
 
         <div class="richiesta-gruppo">
@@ -92,6 +101,10 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
           var f = document.getElementById('richiesta');
           if (!f) return;
           var err = document.getElementById('richiesta-errore');
+          /* "App su misura": mostra l'invito al modulo dedicato quando la voce è scelta */
+          var vApp = document.getElementById('bisogno-app'), rApp = document.getElementById('rimando-app');
+          if (vApp && rApp) vApp.addEventListener('change', function () { rApp.hidden = !vApp.checked; });
+          f.addEventListener('reset', function () { if (rApp) rApp.hidden = true; });
           var ok = document.getElementById('richiesta-ok');
           function mostra(msg) { err.textContent = msg; err.hidden = false; segna(); }
           /* Segna i campi obbligatori vuoti o non validi mentre c'è un errore (solo aspetto, l'invio non cambia) */

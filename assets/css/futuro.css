@@ -320,3 +320,6 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .richiesta-opzioni-una label { align-items: flex-start; }
 .richiesta-opzioni-una span { font-weight: 400; line-height: 1.5; }
 .richiesta-opzioni-una strong { display: block; }
+.richiesta-rimando { display: grid; gap: 0.75rem; justify-items: start; margin: 1rem 0 0; padding: 1rem; border: 1px solid rgba(124, 149, 255, 0.45); background: rgba(51, 85, 255, 0.09); border-radius: var(--radius); color: var(--text); line-height: 1.5; }
+.richiesta-rimando[hidden] { display: none; }
+.richiesta-rimando span { color: var(--text-2); font-size: 0.9rem; }
