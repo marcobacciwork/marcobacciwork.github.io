@@ -23,19 +23,6 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
   </div>
 </section>
 
-<!-- ============ CALCOLATORE DELLE ORE (numeri in _data/calcolatore.yml) ============ -->
-<section class="section" id="ore">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Calcolatore</p>
-      <h2>Quante ore puoi recuperare grazie all'intelligenza artificiale*</h2>
-      <p class="lead">Sposta i cursori sui numeri della tua settimana.</p>
-      <p class="calc-avviso">* Stima indicativa: non è una promessa di risultato.</p>
-    </div>
-    {% include calcolatore.html %}
-  </div>
-</section>
-
 <!-- ============ FORMAZIONE E SERVIZI ============ -->
 <section class="section section-warm servizi-sezione">
   <div class="wrap">
@@ -102,14 +89,6 @@ description: "Libri, formazione e consulenza sull'intelligenza artificiale per i
 {% endif %}
 
 <!-- ============ CHIUSURA ============ -->
-<section class="section section-warm chiusura">
-  <div class="wrap split">
-    <h2>Scrivimi di cosa hai bisogno</h2>
-    <div>
-      <p class="lead">Due righe sul tuo caso. Rispondo entro 2 giorni lavorativi con una proposta scritta.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
-      </div>
-    </div>
-  </div>
+<section class="section section-warm" id="parliamone">
+  {% include inviti.html %}
 </section>

@@ -1,17 +1,20 @@
-{%- comment %} Un riquadro per libro (dati in _data/libri.yml). Se il libro ha una pagina, tutto il riquadro è un collegamento. {% endcomment -%}
+{%- comment %} Un riquadro per libro (dati in _data/libri.yml). Se il libro è su Amazon compare il pulsante di acquisto;
+   copertina, titolo e "Libro e corso" portano alla pagina del libro, quando c'è. {% endcomment -%}
 <ul class="lc-libri" role="list">
   {% for l in site.data.libri %}
   <li>
-    {% if l.pagina != "" %}<a class="lc-libro" href="{{ l.pagina | relative_url }}">{% else %}<div class="lc-libro">{% endif %}
-      {% include libro-copertina.html l=l %}
+    <div class="lc-libro">
+      {% if l.pagina != "" %}<a class="lc-libro-cop" href="{{ l.pagina | relative_url }}" tabindex="-1" aria-hidden="true">{% include libro-copertina.html l=l %}</a>{% else %}{% include libro-copertina.html l=l %}{% endif %}
       <div class="lc-libro-testo">
-        <h3>{{ l.titolo }}</h3>
+        <h3>{% if l.pagina != "" %}<a href="{{ l.pagina | relative_url }}">{{ l.titolo }}</a>{% else %}{{ l.titolo }}{% endif %}</h3>
         {% if l.sottotitolo != "" %}<p class="lc-libro-sotto">{{ l.sottotitolo }}</p>{% endif %}
         {% if l.corso.titolo != "" %}<p class="lc-libro-corso">Corso collegato: {{ l.corso.titolo }}</p>{% endif %}
-        {% if l.amazon == "" %}<span class="badge">In preparazione</span>{% else %}<span class="badge">Disponibile su Amazon</span>{% endif %}
-        {% if l.pagina != "" %}<span class="link-arrow">Libro e corso</span>{% endif %}
+        <div class="lc-libro-azioni">
+          {% if l.amazon == "" %}<span class="badge">In preparazione</span>{% else %}<a class="btn btn-primary" href="{{ l.amazon }}" target="_blank" rel="noopener">Acquista su Amazon ↗</a>{% endif %}
+          {% if l.pagina != "" %}<a class="link-arrow" href="{{ l.pagina | relative_url }}">Libro e corso</a>{% endif %}
+        </div>
       </div>
-    {% if l.pagina != "" %}</a>{% else %}</div>{% endif %}
+    </div>
   </li>
   {% endfor %}
 </ul>

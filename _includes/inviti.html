@@ -1,0 +1,13 @@
+{%- comment %} Due inviti affiancati: preventivo a sinistra, call o incontro di persona a destra. Uso: {% include inviti.html %} {% endcomment -%}
+<div class="wrap due-inviti">
+  <div class="invito">
+    <h2>Sai già cosa ti serve?</h2>
+    <p>Scrivimelo in due righe. Ti rispondo io entro 2 giorni lavorativi, con un preventivo scritto.</p>
+    <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
+  </div>
+  <div class="invito">
+    <h2>Preferisci parlarne prima?</h2>
+    <p>Venti minuti in videochiamata, oppure ci vediamo di persona: a Roma e dintorni vengo io da te.</p>
+    <a class="btn btn-secondario" href="{{ '/prenota/#call' | relative_url }}">Prenota una call o un incontro</a>
+  </div>
+</div>
