@@ -323,3 +323,10 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .richiesta-rimando { display: grid; gap: 0.75rem; justify-items: start; margin: 1rem 0 0; padding: 1rem; border: 1px solid rgba(124, 149, 255, 0.45); background: rgba(51, 85, 255, 0.09); border-radius: var(--radius); color: var(--text); line-height: 1.5; }
 .richiesta-rimando[hidden] { display: none; }
 .richiesta-rimando span { color: var(--text-2); font-size: 0.9rem; }
+
+/* Due inviti affiancati in fondo a «Cosa faccio»: preventivo a sinistra, call o incontro a destra */
+.due-inviti { display: grid; gap: 1.25rem; }
+@media (min-width: 46rem) { .due-inviti { grid-template-columns: 1fr 1fr; } }
+.invito { display: grid; gap: 0.75rem; justify-items: start; align-content: start; padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }
+.invito h2 { font-size: 1.35rem; margin: 0; }
+.invito p { margin: 0 0 0.5rem; color: var(--text-2); }
