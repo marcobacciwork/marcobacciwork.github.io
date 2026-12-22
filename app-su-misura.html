@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "App su misura"
-nav: prezzi
+nav: servizi
 permalink: /app-su-misura/
 description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un preventivo scritto entro 2 giorni lavorativi."
 ---
@@ -10,7 +10,7 @@ description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un 
   <div class="wrap hero-inner">
     <p class="eyebrow">App su misura</p>
     <h1>Un'app fatta <em>sul tuo lavoro</em></h1>
-    <p class="lead">Cinque passi, tre minuti. Rispondi con parole tue: se una domanda non ti è chiara, scegli «Non lo so» e ci penso io. Ti mando un preventivo scritto entro 2 giorni lavorativi.</p>
+    <p class="lead">Cinque passi, tre minuti. Rispondi con parole tue: se una domanda non ti è chiara, scegli «Non lo so» e ci penso io. Ti rispondo io entro 2 giorni lavorativi: per email, al telefono o di persona, come preferisci.</p>
   </div>
 </section>
 
@@ -139,21 +139,19 @@ description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un 
             </label>
           </div>
           <fieldset class="richiesta-gruppo richiesta-scelte">
-            <legend>Hai già in mente una cifra? Mi aiuta a proporti la soluzione giusta</legend>
-            <div class="richiesta-opzioni">
-            <label><input type="radio" name="budget" value="Fino a 1.000 €"> <span>Fino a 1.000 €</span></label>
-            <label><input type="radio" name="budget" value="Da 1.000 a 3.000 €"> <span>Da 1.000 a 3.000 €</span></label>
-            <label><input type="radio" name="budget" value="Da 3.000 a 6.000 €"> <span>Da 3.000 a 6.000 €</span></label>
-            <label><input type="radio" name="budget" value="Oltre 6.000 €"> <span>Oltre 6.000 €</span></label>
-            <label><input type="radio" name="budget" value="Non lo so ancora"> <span>Non lo so ancora</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="richiesta-gruppo richiesta-scelte">
             <legend>E dopo la consegna?</legend>
             <div class="richiesta-opzioni">
             <label><input type="radio" name="dopo" value="La seguo da solo, con le tue istruzioni"> <span>La seguo da solo, con le tue istruzioni</span></label>
             <label><input type="radio" name="dopo" value="Vorrei assistenza e aggiornamenti"> <span>Vorrei assistenza e aggiornamenti</span></label>
             <label><input type="radio" name="dopo" value="Non lo so ancora"> <span>Non lo so ancora</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="richiesta-gruppo richiesta-scelte">
+            <legend>Come preferisci parlarne?</legend>
+            <div class="richiesta-opzioni">
+            <label><input type="radio" name="contatto" value="Rispondimi per email"> <span>Rispondimi per email</span></label>
+            <label><input type="radio" name="contatto" value="Chiamami"> <span>Chiamami</span></label>
+            <label><input type="radio" name="contatto" value="Vediamoci di persona"> <span>Vediamoci di persona</span></label>
             </div>
           </fieldset>
           <div class="richiesta-gruppo richiesta-due">
@@ -189,7 +187,7 @@ description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un 
 
       <div class="richiesta-ok" id="richiesta-app-ok" hidden tabindex="-1">
         <p class="richiesta-ok-titolo">Grazie, ho ricevuto la tua richiesta.</p>
-        <p>Ti arriverà un'email di conferma. Il preventivo scritto te lo mando io entro 2 giorni lavorativi.</p>
+        <p>Ti arriverà un'email di conferma. Ti rispondo io entro 2 giorni lavorativi.</p>
       </div>
 
       <script>
@@ -280,8 +278,8 @@ description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un 
               'Dati dentro: ' + tante('dati'),
               'Dove tenere i dati: ' + una('sede'),
               'Entro quando: ' + testo(f.quando),
-              'Cifra in mente: ' + una('budget'),
-              'Dopo la consegna: ' + una('dopo')
+              'Dopo la consegna: ' + una('dopo'),
+              'Preferisce: ' + una('contatto')
             ];
             var dati = new URLSearchParams();
             dati.append('{{ site.modulo_richieste.bisogno }}', 'Strumento su misura');
@@ -319,7 +317,7 @@ description: "Un'app fatta sul tuo lavoro. Rispondi a poche domande e ricevi un 
         <li>Parto da una cosa sola, quella che ti prende più tempo. Il resto si aggiunge dopo, se serve</li>
         <li>L'app e i dati restano a te: account intestati a te, istruzioni scritte, nessun vincolo con me</li>
         <li>Se scegli di tenerla online, il servizio lo paghi tu direttamente, senza ricarichi</li>
-        <li>Prima di cominciare ti scrivo nel preventivo cosa fa l'app, in quanto tempo e a che prezzo</li>
+        <li>Prima ti ascolto. Poi ti scrivo nel preventivo cosa fa l'app, in quanto tempo e quanto costa</li>
       </ul>
     </div>
   </div>

@@ -3,15 +3,16 @@ layout: default
 title: "Contatti"
 nav: prenota
 permalink: /prenota/
-description: "Richiedi un preventivo con un modulo breve: formazione, consulenza, automazioni e agenti AI. Rispondo entro 2 giorni lavorativi."
+description: "Raccontami come lavori e cosa ti serve: puoi scrivermi, prenotare una call o chiedermi un incontro di persona. Rispondo entro 2 giorni lavorativi."
 ---
 
 <section class="hero">
   <div class="wrap hero-inner">
     <p class="eyebrow" style="color:var(--brass)">Contatti</p>
-    <h1>Richiedi un <em>preventivo</em></h1>
+    <h1>Prima ti <em>ascolto</em></h1>
     <p class="lead">
-      Scrivimi di cosa hai bisogno con il modulo qui sotto: ti rispondo io entro 2 giorni lavorativi, via email o per telefono.
+      Raccontami come lavori e cosa ti pesa di più. Puoi scrivermi, prenotare una call o chiedermi di vederci di persona.
+      Il preventivo arriva dopo, per iscritto, quando ho capito cosa ti serve.
     </p>
   </div>
 </section>
@@ -22,7 +23,7 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
     <div class="scrivimi-intro">
       <h2>Scrivimi</h2>
       <p>
-        Bastano due minuti. Scegli una o più voci e aggiungi due righe sul tuo caso.
+        Bastano due minuti. Scegli una o più voci e aggiungi due righe sul tuo caso. Se preferisci vederci di persona, a Roma e dintorni vengo io da te.
       </p>
     </div>
 
@@ -63,6 +64,15 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
             <textarea name="descrizione" rows="4" maxlength="2000" placeholder="Per esempio: che lavoro fate, quante persone siete, cosa vorreste migliorare"></textarea>
           </label>
         </div>
+
+        <fieldset class="richiesta-gruppo richiesta-scelte">
+          <legend>Come preferisci parlarne?</legend>
+          <div class="richiesta-opzioni">
+            <label><input type="radio" name="contatto" value="Rispondimi per email"> <span>Rispondimi per email</span></label>
+            <label><input type="radio" name="contatto" value="Chiamami"> <span>Chiamami</span></label>
+            <label><input type="radio" name="contatto" value="Vediamoci di persona"> <span>Vediamoci di persona</span></label>
+          </div>
+        </fieldset>
 
         <div class="richiesta-gruppo richiesta-due">
           <label class="richiesta-campo">Nome e cognome *
@@ -138,7 +148,9 @@ description: "Richiedi un preventivo con un modulo breve: formazione, consulenza
             if (!telefonoValido()) { mostra('Controlla il numero di telefono: servono almeno 6 cifre, senza lettere.'); f.telefono.focus(); return; }
             var dati = new URLSearchParams();
             scelte.forEach(function (v) { dati.append('{{ site.modulo_richieste.bisogno }}', v); });
-            dati.append('{{ site.modulo_richieste.descrizione }}', f.descrizione.value.trim());
+            /* La preferenza di contatto non ha un campo suo nel Google Modulo: va in testa alla descrizione */
+            var pref = f.querySelector('input[name="contatto"]:checked');
+            dati.append('{{ site.modulo_richieste.descrizione }}', (pref ? 'Preferisce: ' + pref.value + '\n' : '') + f.descrizione.value.trim());
             dati.append('{{ site.modulo_richieste.nome }}', f.nome.value.trim());
             dati.append('{{ site.modulo_richieste.azienda }}', f.azienda.value.trim());
             dati.append('{{ site.modulo_richieste.email }}', f.email.value.trim());
