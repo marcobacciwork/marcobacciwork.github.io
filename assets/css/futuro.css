@@ -342,3 +342,8 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .optin-sconto strong { color: var(--on-deep); display: block; }
 .invito .invito-nota { margin: 0; font-size: 0.9em; color: var(--text-3); }
 .invito .invito-nota a { color: var(--accent-lift); text-underline-offset: 0.18em; }
+
+/* Home: fonti dei dati citati in apertura */
+.hero-home .lead + .lead { margin-top: 1rem; }
+.hero-fonti { margin-top: 1.5rem; font-size: 0.82rem; color: var(--on-deep-2); }
+.hero-fonti a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
