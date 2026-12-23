@@ -38,6 +38,11 @@ modulo_richieste:
 
 # Iscrizione alla newsletter in home: metti true quando il modulo Brevo è collegato
 newsletter_attiva: true
+# Sconto 10% sul primo preventivo per chi è iscritto alla newsletter (deciso da Marco il 23/12/2026).
+# Condizioni: solo primo preventivo, tre mesi dall'iscrizione, non cumulabile. false lo spegne ovunque (riquadro, inviti, informativa).
+sconto_newsletter_attivo: true
+# Per chi era già iscritto i tre mesi partono dal giorno di pubblicazione: AGGIORNARE questa data quando si pubblica.
+sconto_newsletter_gia_iscritti_fino: "23 marzo 2027"
 # Indirizzo del modulo Brevo "Iscrizione newsletter sito" (HTML semplice), lista Newsletter con doppia conferma
 newsletter_form_url: "https://eeb1df63.sibforms.com/serve/MUIFANal_RyAwzAbeb-qZYYQODxpD70wefYrDKoRsEDqW3kbAVwrfHGTkdBrDFwHBxBuVND11RIg6pZiiBdMd1NuoncqSlM8TCPcc9_BQnB1VrFpynZf8lTNBpOi7p5zwrp41IKK8zmW5NBSrSvT_GcGPiOHvmwatHm-MxYBtfQBjdxrj8oV0_CNK2y3heV28P5fPdteo8h-Dgu80w=="
 

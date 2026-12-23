@@ -130,6 +130,16 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
       Brevo registra se apri le email e su quali link clicchi: uso queste informazioni
       solo per capire quali argomenti interessano di più, non per pubblicità.
     </p>
+    {% if site.sconto_newsletter_attivo %}
+    <p>
+      Chi si iscrive ha il 10% di sconto sul primo preventivo, per tre mesi dall'iscrizione.
+      Iscriversi non è una condizione per chiedere un preventivo o per lavorare con me:
+      senza iscrizione il preventivo è lo stesso, senza lo sconto.
+      Se ti cancelli, lo sconto resta valido fino alla sua scadenza.
+      Quando mi chiedi un preventivo controllo se la tua email è tra gli iscritti e da quando,
+      solo per applicare lo sconto.
+    </p>
+    {% endif %}
 
     {%- assign strumenti_online = site.data.strumenti | where: "stato", "online" %}
     {% if strumenti_online.size > 0 %}
@@ -227,7 +237,7 @@ description: "Come tratto i dati personali raccolti tramite questo sito."
     </p>
 
     <h2>Aggiornamenti</h2>
-    <p>Ultimo aggiornamento: 22 dicembre 2026. Le modifiche vengono pubblicate su questa pagina.</p>
+    <p>Ultimo aggiornamento: 23 dicembre 2026. Le modifiche vengono pubblicate su questa pagina.</p>
 
   </div>
 </section>

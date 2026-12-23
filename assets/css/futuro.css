@@ -336,3 +336,9 @@ html:not(.pd-js) .pd-scelta, html:not(.pd-js) .pd-mestieri { display: none; }
 .lc-libro h3 a:hover { color: var(--accent-lift); }
 .lc-libro-cop { display: block; text-decoration: none; color: inherit; }
 .lc-libro-azioni { margin-top: auto; padding-top: 0.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+
+/* Sconto per gli iscritti alla newsletter: riga nel riquadro e nota sotto l'invito al preventivo */
+.optin-sconto { margin: 1rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--accent-lift); color: var(--on-deep-2); }
+.optin-sconto strong { color: var(--on-deep); display: block; }
+.invito .invito-nota { margin: 0; font-size: 0.9em; color: var(--text-3); }
+.invito .invito-nota a { color: var(--accent-lift); text-underline-offset: 0.18em; }

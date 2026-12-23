@@ -14,7 +14,14 @@
           e cosa significa per il lavoro di un'impresa o di un professionista.
           Solo novità verificate, con il link alla fonte.
         </p>
-        {% comment %} Sconto 10% per gli iscritti: tolto il 15/12/2026 in attesa della conferma di Marco. {% endcomment %}
+        {% if site.sconto_newsletter_attivo %}
+        <p class="optin-sconto">
+          <strong>Se ti iscrivi hai il 10% di sconto sul primo preventivo.</strong>
+          Vale per tre mesi dall'iscrizione e non si somma ad altri sconti.
+          Resta tuo anche se poi ti cancelli.
+          {% if site.sconto_newsletter_gia_iscritti_fino %}Sei già iscritto? Vale anche per te, fino al {{ site.sconto_newsletter_gia_iscritti_fino }}.{% endif %}
+        </p>
+        {% endif %}
       </div>
 
       <div>

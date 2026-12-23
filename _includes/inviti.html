@@ -4,6 +4,7 @@
     <h2>Sai già cosa ti serve?</h2>
     <p>Scrivimelo in due righe. Ti rispondo io entro 2 giorni lavorativi, con un preventivo scritto.</p>
     <a class="btn btn-primary" href="{{ '/prenota/#scrivimi' | relative_url }}">Richiedi un preventivo</a>
+    {% if site.sconto_newsletter_attivo %}<p class="invito-nota">Sei iscritto alla <a href="{{ '/newsletter/' | relative_url }}">newsletter</a>? Hai il 10% di sconto sul primo preventivo.</p>{% endif %}
   </div>
   <div class="invito">
     <h2>Preferisci parlarne prima?</h2>
